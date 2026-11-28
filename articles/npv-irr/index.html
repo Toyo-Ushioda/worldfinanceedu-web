@@ -158,7 +158,7 @@ document.addEventListener('click', function (e) {
     }
   }
   if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
+  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
 </head>
@@ -213,6 +213,12 @@ IRR = NPVをゼロにする割引率<br>
 <p>IRRで選ぶと、30%の案件Aが勝ちます。NPVで選ぶと、74.1億円の案件Bが勝ちます。結論が逆になりました。</p>
 <p>どちらが正しいかというと、株主にとってはBです。IRRは率なので投資規模を無視します。「100億円を30%で回す」より「500億円を24%で回す」ほうが、増える価値の絶対額は大きいのです。会社の価値を最大化するのが目的である以上、二者択一ではNPVの大きいほうを選ぶのが原則になります。</p>
 <p>ただし現実の投資委員会では、資金や人員に制約があります。使える資本が限られているなら、限られた資本あたりの効率、つまりIRRの高い案件を並べていくほうが合理的な場面もあります。だから実務では両方を並べて見ます。</p>
+
+<div class="cta">
+  <h2>IRRが高い案件を、優先してよいか？</h2>
+  <p>投資規模が違うと、IRRが高い案件と、NPVが大きい案件が分かれることがあります。講座では、５億円を投じて毎年１.２億円のキャッシュフローを得る例から、回収期間・NPV・IRRを比較します。それぞれの指標から何が分かり、投資の採否を考えるときにどう使うかを解説します。</p>
+  <a class="btn" data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">Udemyで投資判断の講義内容を見る</a>
+</div>
 
 <h2>ハードルレートと資本コストの関係</h2>
 <p>IRRの判定に使うハードルレートは、どこから持ってくるのでしょうか。出発点は資本コスト、具体的にはWACC(Weighted Average Cost of Capital、加重平均資本コスト)です。</p>
@@ -286,12 +292,6 @@ IRR = NPVをゼロにする割引率<br>
 <p>出発点はWACC(加重平均資本コスト)です。実務ではこれにリスクプレミアムを上乗せします。既存事業の維持更新投資はWACCとほぼ同水準、国内の新規案件は数%上乗せ、新興国や新規事業はさらに上乗せが目安です。資本コストが6%なのに一律15%と置くような高すぎる設定は、価値を生むはずの投資を却下してしまいます。</p>
 <h3>Q. IRRの落とし穴には何がありますか?</h3>
 <p>3つあります。1つ目は投資規模を反映しないこと。2つ目は、回収したキャッシュをIRRと同じ利回りで再投資できるという非現実的な前提を置いていること。3つ目は、キャッシュフローの符号が何度も入れ替わる案件では解が複数出たり計算できなかったりすることです。NPVならどんなキャッシュフローの形でも必ず1つの答えが出ます。</p>
-
-<div class="cta">
-  <h2>NPVとIRRを、実際の投資判断で使う</h2>
-  <p>NPVとIRRで結論が違うとき、どちらを重視するか。Excelで投資採否と前提が変わった場合の影響を考えます。 GYOSEKI × World Finance Eduのオンライン講座「企業価値評価を二つの視点で」。財務モデルとExcel演習10問付きです。</p>
-  <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
-</div>
 
 <div class="rel">
   <h2>関連記事</h2>
