@@ -158,7 +158,7 @@ document.addEventListener('click', function (e) {
     }
   }
   if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
+  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
 </head>
@@ -254,6 +254,12 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <h3>3. 出した数字を第三者に説明できる形で残す</h3>
 <p>WACCは、監査法人、投資家、買い手の財務担当者から確認されることの多い項目です。どの日付のリスクフリーレートを使ったか、どの類似企業からβを取得したか、なぜその資本構成を採用したか。この3点を記録しておけば、後から前提を確認したり、第三者へ説明したりするときにスムーズです。</p>
 
+<div class="cta">
+  <h2>WACCを計算して、その前提を説明する</h2>
+  <p>投資会議では、WACCが何％かに加えて、なぜその数字を使ったのかを聞かれます。講座では、ベータや株式リスクプレミアムの考え方を確認し、ExcelでWACCを計算するところまで扱います。Udemyでは「WACCとCAPM。資本のコストという物差し」を無料で試聴できます。</p>
+  <a class="btn" data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">UdemyでWACCの講義を試聴する</a>
+</div>
+
 <h2>よくある誤解</h2>
 <ul>
   <li><b>「無借金だからWACCは低い」:</b>逆です。負債は株式より資本コストが低く、節税効果もあるため、無借金企業のWACCは株主資本コストそのものになり、むしろ高くなります。</li>
@@ -281,12 +287,6 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <p>CAPM(資本資産評価モデル)を使い、株主資本コスト = リスクフリーレート + β × 株式リスクプレミアム で推定します。リスクフリーレートは10年国債利回り、株式リスクプレミアムはおおむね5%から7%、βは類似上場企業のβを負債の影響を除いて平均し評価対象の資本構成で組み直します。小規模企業には1%から3%程度のサイズプレミアムを上乗せすることがあります。</p>
 <h3>Q. WACCの計算でよくある間違いは何ですか?</h3>
 <p>定番は3つです。βの取り違え、負債比率に時価ではなく簿価を使ってしまうこと、税率が実効税率になっていないことです。結果が業種の目安レンジから大きく外れたときは、この3点から確認してください。</p>
-
-<div class="cta">
-  <h2>WACCを、実際に計算して判断に使う</h2>
-  <p>ベータや株式リスクプレミアムからWACCをExcelで計算し、投資判断に使うところまで練習します。 GYOSEKI × World Finance Eduのオンライン講座「企業価値評価を二つの視点で」。財務モデルとExcel演習10問付きです。</p>
-  <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
-</div>
 
 <div class="rel">
   <h2>関連記事</h2>
