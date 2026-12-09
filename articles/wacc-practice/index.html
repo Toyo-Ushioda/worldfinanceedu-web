@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>WACCの目安は何％？割引率の求め方と業種別相場を実務解説 | World Finance Edu</title>
-<meta name="description" content="WACCの目安は何％か。割引率の計算方法、CAPMの各パラメータ、負債コストと節税効果、業種別の相場感を実務目線で解説。WACCが1％変わると企業価値がどれだけ動くかも具体例で示します。">
+<title>WACCの計算方法をわかりやすく解説｜計算式・具体例・業種別の目安 | World Finance Edu</title>
+<meta name="description" content="WACC（加重平均資本コスト）の計算方法を、株主資本60％・負債40％で5.92％になる具体例とExcelの式で解説。税引後負債コスト、CAPM、業種別の目安も紹介します。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/wacc-practice/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="WACCの目安は何％？割引率の求め方と業種別相場を実務解説">
-<meta property="og:description" content="WACCの目安、割引率の計算方法、業種別相場を実務目線で解説します。">
+<meta property="og:title" content="WACCの計算方法をわかりやすく解説｜計算式・具体例・業種別の目安">
+<meta property="og:description" content="WACC（加重平均資本コスト）の計算方法を、株主資本60％・負債40％で5.92％になる具体例とExcelの式で解説。税引後負債コスト、CAPM、業種別の目安も紹介します。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/wacc-practice/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/wacc-practice.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,14 +39,14 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-"headline": "WACCの目安は何％？割引率の求め方と業種別相場を実務解説",
-"description": "WACCの目安は何％か。割引率の計算方法、CAPMの各パラメータ、負債コストと節税効果、業種別の相場感を実務目線で解説。WACCが1％変わると企業価値がどれだけ動くかも具体例で示します。",
+"headline": "WACCの計算方法をわかりやすく解説｜計算式・具体例・業種別の目安",
+"description": "WACC（加重平均資本コスト）の計算方法を、株主資本60％・負債40％で5.92％になる具体例とExcelの式で解説。税引後負債コスト、CAPM、業種別の目安も紹介します。",
       "inLanguage": "ja",
       "author": { "@type": "Person", "name": "潮田 豊幸", "jobTitle": "World Finance Edu 創業者 / 米国公認会計士", "url": "https://worldfinanceedu.com/media/jp/", "sameAs": ["https://x.com/Toyo25805074", "https://note.com/toyo_ushioda", "https://www.linkedin.com/in/toyoyuki-ushioda/", "https://toyoyukiushioda.substack.com/", "https://www.bizreach.jp/column/career-story-08/", "https://executivesdiary.com/2026/08/01/toyoyuki-toyo-ushioda/", "https://www.letsmaestro.com/maestro-articles/meet-the-maestro-toyoyuki", "https://www.rickyfoo.com/toyoyukiushioda"] },
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/wacc-practice/",
 "datePublished": "2026-08-05",
-"dateModified": "2026-09-20"
+"dateModified": "2026-12-09"
     },
     {
       "@type": "BreadcrumbList",
@@ -183,12 +183,11 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › WACCの求め方</div>
-<h1>WACCの目安は何％？割引率の求め方と業種別相場を実務解説</h1>
-<div class="meta">2026年8月5日公開 · 2026年9月20日更新 · 潮田 豊幸(World Finance Edu)</div>
+<h1>WACCの計算方法をわかりやすく解説｜計算式・具体例・業種別の目安</h1>
+<div class="meta">2026年8月5日公開 · 2026年12月9日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B のグローバル企業でFP&amp;A責任者を務め、複数の国と事業を横断する企業価値評価や投資判断に携わってきました。現在はシンガポールでCFO、フラクショナルCFO、コーポレートファイナンス教育に取り組んでいます。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
-<p>WACC(Weighted Average Cost of Capital、加重平均資本コスト)は、企業価値評価で使う割引率です。教科書には計算式が載っていますが、実務でつまずくのはそこではありません。「で、結局何%を入れればいいのか」という一点です。</p>
-<p>この記事では、WACCの計算式だけでなく、計算に使う各数値を実務でどう決めるか、業種ごとの目安はどの程度か、そしてWACCが1%変わると企業価値にどれほど影響するかを解説します。</p>
+<p><strong>WACC（加重平均資本コスト）は、株主資本コストと税引後の負債コストを、調達比率で加重平均して求めます。</strong> 株主資本60％、負債40％の会社を例に、<a href="#wacc-example">WACCが5.92％になるまでの計算</a>を3ステップで説明します。後半では、ベータや株式リスクプレミアムの置き方、業種別の目安も解説します。</p>
 
 <h2>WACCの計算式</h2>
 <div class="box">
@@ -196,6 +195,17 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 </div>
 <p>会社は株主と債権者の両方からお金を集めています。株主が期待するリターンと、銀行など債権者が求める金利を、それぞれの調達比率で加重平均したものがWACCです。会社全体として「最低限これだけは稼がないと資金の出し手に報いられない」という水準、と考えるとイメージしやすくなります。</p>
 <p>ここで比率に使うのは簿価ではなく<b>時価</b>です。上場企業なら株式時価総額を使います。負債コストに (1 − 実効税率) を掛けるのは、支払利息が損金になって税金を減らすためです。これを節税効果(タックスシールド)と呼びます。</p>
+
+<h2 id="wacc-example">WACCの計算方法を3ステップで解説</h2>
+<p>株式時価総額60億円、有利子負債の時価40億円の会社を例にします。株主資本コストは8％、税引前の負債コストは4％、実効税率は30％と仮定します。</p>
+<ol>
+  <li><strong>資本構成を求める。</strong> 株主資本と有利子負債の合計は100億円。株主資本比率は60％、負債比率は40％です。</li>
+  <li><strong>負債コストを税引後に直す。</strong> 支払利息の節税効果を反映すると、4％ ×（1 − 30％）＝ 2.8％です。</li>
+  <li><strong>それぞれのコストに調達比率を掛けて足す。</strong> 株主資本の分は8％ × 60％＝4.8％、負債の分は2.8％ × 40％＝1.12％です。</li>
+</ol>
+<div class="box"><strong>WACC ＝ 8％ × 60％ ＋ 4％ ×（1 − 30％）× 40％ ＝ 5.92％</strong></div>
+<h3>Excelで計算する場合</h3>
+<p><code>=8%*60%+4%*(1-30%)*40%</code> と入力し、結果のセルをパーセント表示にすると、5.92％になります。負債コストがすでに税引後の2.8％で入力されている場合は、そのまま40％を掛けます。税率を二重に反映しないようにしましょう。</p>
 
 <h2>株主資本コストの求め方:CAPMの3つのパラメータ</h2>
 <p>実務で難しいのは株主資本コストです。株主は「利回り何%でお願いします」と言ってくれないので、市場データから推定します。標準的な道具がCAPM(Capital Asset Pricing Model、資本資産評価モデル)です。</p>
