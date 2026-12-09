@@ -145,6 +145,17 @@ td{background:#fff}
 .rel li a{font-weight:600}
 footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:640px){main{margin:0;border-radius:0;padding:30px 18px 40px}h1{font-size:23px}h2{font-size:19px}}
+.video-preview{display:grid;grid-template-columns:minmax(140px,32%) minmax(0,1fr);overflow:hidden;margin:18px 0 32px;border:1px solid #D8E1FA;border-radius:14px;background:#F7F9FF;color:#101A33;text-decoration:none;box-shadow:0 4px 16px rgba(31,67,201,.08)}
+.video-preview:hover{border-color:#2E5BFF;text-decoration:none;box-shadow:0 6px 20px rgba(31,67,201,.16)}
+.video-preview:focus-visible{outline:3px solid #2E5BFF;outline-offset:3px}
+.video-preview__art{display:grid;align-content:center;justify-items:center;gap:10px;min-height:140px;padding:16px;background:linear-gradient(145deg,#101A33,#263E84);color:white}
+.video-preview__topic{padding:3px 10px;border:1px solid #8195CD;border-radius:999px;color:white;font-size:12px;font-weight:700}
+.video-preview__art-label{font-size:20px;font-weight:800;letter-spacing:.03em}
+.video-preview__copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:18px 20px}
+.video-preview__title{font-size:17px;line-height:1.5}
+.video-preview__description{font-size:13px;color:#404B64}
+.video-preview__button{margin-top:4px;padding:6px 12px;border-radius:7px;background:#1F43C9;color:white;font-size:13px;font-weight:800}
+@media(max-width:480px){.video-preview{grid-template-columns:1fr}.video-preview__art{min-height:108px}.video-preview__copy{padding:14px 16px}}
 </style>
 <script id="wfe-conv-events">
 /* GA4 key event: outbound click to the Udemy course */
@@ -241,6 +252,18 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 </table>
 <p>全社合計のROICが9%だとしても、中身はこの3つの合成です。全社の数字だけを見ていると、A事業の稼ぎがC事業の損失を埋めている構造が見えません。事業ポートフォリオの議論は、この分解から始まります。</p>
 
+<a class="video-preview" href="/gyoseki/">
+  <span class="video-preview__art" aria-hidden="true">
+    <span class="video-preview__art-label">ROIC × WACC</span>
+    <span class="video-preview__topic">資本効率</span>
+  </span>
+  <span class="video-preview__copy">
+    <strong class="video-preview__title">事業モデルが変わると、資本効率はどう動くか</strong>
+    <span class="video-preview__description">保有型から運用型へ転換する企業ケースで、資本効率とROEへの影響をExcelで試算します。</span>
+    <span class="video-preview__button">講座の内容・教材を見る <span aria-hidden="true">→</span></span>
+  </span>
+</a>
+
 <h2>実務で気をつける4点</h2>
 <h3>1. 単年のROICで判断しない</h3>
 <p>大型の設備投資をした翌年は、分母だけが先に膨らんでROICは必ず下がります。投資が回収期に入るまでの数年をまとめて見る必要があります。単年で切ると、投資をしない事業部が最も評価される仕組みになってしまいます。</p>
@@ -298,11 +321,7 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 <h3>Q. レバレッジをかけるのは悪いことですか?</h3>
 <p>悪いことではありません。負債は株式より資本コストが低く節税効果もあるので、適度な活用はむしろ合理的です。問題は、ROEだけを見ていると事業が良くなったのか借入を増やしただけなのかを区別できない点にあります。</p>
 
-<div class="cta">
-  <h2>資本効率を、企業ケースで考える</h2>
-  <p>事業を保有するモデルから運用するモデルへ。事業転換が資本効率やROEに与える影響を試算します。 GYOSEKI × World Finance Eduのオンライン講座「企業価値評価を二つの視点で」。財務モデルとExcel演習10問付きです。</p>
-  <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
-</div>
+
 
 <div class="rel">
   <h2>関連記事</h2>
