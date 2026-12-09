@@ -162,6 +162,9 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
+    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  }
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -251,6 +254,8 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
   <p>ベータや株式リスクプレミアムの置き方によって、WACCは変わります。講座では、各前提の考え方を整理し、ExcelでWACCを計算します。</p>
   <a class="btn" href="/gyoseki/">講座内容を見る</a>
 </div>
+
+<p>計算したWACCは、<a data-study-link href="/articles/npv-irr/">NPVとIRRで案件を比較するときの割引率</a>の出発点になります。投資後の事業収益性を評価するときは、<a data-study-link href="/articles/roic-management/">ROICを計算してWACCと比較する方法</a>を参照してください。</p>
 
 <h2>非上場企業のWACCをどう置くか</h2>
 <p>非上場企業には株価がないので、βも株式時価総額も直接は取れません。それでも評価は必要になるので、実務では次のように置き換えます。</p>
