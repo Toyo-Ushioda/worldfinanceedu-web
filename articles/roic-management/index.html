@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>ROICとは？ROEとの違い・NOPATマージン・計算式を実務解説 | World Finance Edu</title>
-<meta name="description" content="ROICとは何かを、ROEとの違い、NOPATマージン、計算式、WACCとの比較から実務目線で解説。ROICを売上高NOPATマージンと投下資本回転率に分解し、改善点を見つける方法も整理します。">
+<title>ROICとは？計算式とNOPATの求め方を数値例で解説 | World Finance Edu</title>
+<meta name="description" content="ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/roic-management/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ROICとは？ROEとの違い・NOPATマージン・計算式を実務解説">
-<meta property="og:description" content="ROICをROEとの違い、NOPATマージン、計算式、WACCとの比較から実務目線で解説します。">
+<meta property="og:title" content="ROICとは？計算式とNOPATの求め方を数値例で解説">
+<meta property="og:description" content="ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/roic-management/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/roic-management.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-      "headline": "ROICとは？ROEとの違い・NOPATマージン・計算式を実務解説",
-      "description": "ROICとは何かを、ROEとの違い、NOPATマージン、計算式、WACCとの比較から実務目線で解説。ROICを売上高NOPATマージンと投下資本回転率に分解し、改善点を見つける方法も整理します。",
+      "headline": "ROICとは？計算式とNOPATの求め方を数値例で解説",
+      "description": "ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。",
       "inLanguage": "ja",
       "author": { "@type": "Person", "name": "潮田 豊幸", "jobTitle": "World Finance Edu 創業者 / 米国公認会計士", "url": "https://worldfinanceedu.com/media/jp/", "sameAs": ["https://x.com/Toyo25805074", "https://note.com/toyo_ushioda", "https://www.linkedin.com/in/toyoyuki-ushioda/", "https://toyoyukiushioda.substack.com/", "https://www.bizreach.jp/column/career-story-08/", "https://executivesdiary.com/2026/08/01/toyoyuki-toyo-ushioda/", "https://www.letsmaestro.com/maestro-articles/meet-the-maestro-toyoyuki", "https://www.rickyfoo.com/toyoyukiushioda"] },
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
@@ -162,6 +162,9 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
+    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  }
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -180,12 +183,11 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › ROICとは</div>
-<h1>ROICとは？ROEとの違い・NOPATマージン・計算式を実務解説</h1>
+<h1>ROICとは？計算式とNOPATの求め方を数値例で解説</h1>
 <div class="meta">2026年8月7日公開 · 2026年9月20日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
-<p>ROIC(Return On Invested Capital、投下資本利益率)は、事業に投じたお金がどれだけ効率よく利益を生んでいるかを測る指標です。ここ数年、日本の統合報告書や中期経営計画でこの言葉を見かける機会が急に増えました。</p>
-<p>背景にあるのは、長く使われてきたROE(Return On Equity、自己資本利益率)への不満です。ROEは事業の実力とは関係のない要因で簡単に上下してしまいます。この記事では、ROICの計算式、ROEとの決定的な違い、そして事業部単位でROICをどう経営に使うかを整理します。</p>
+<p><strong>ROIC（投下資本利益率）は、税引後営業利益（NOPAT）を投下資本で割ったものです。</strong> たとえば営業利益が100億円、税率が30%、投下資本が500億円なら、NOPATは70億円、ROICは14%です。同じ事業のWACCが8%なら、その差は6ポイントです。</p>
 
 <h2>ROICの計算式</h2>
 <div class="box">
@@ -263,6 +265,8 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
     <span class="video-preview__button">講座の内容・教材を見る <span aria-hidden="true">→</span></span>
   </span>
 </a>
+
+<p>これから行う投資がどれだけ価値を生むかを判断する場合は、<a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと投資判断の数値例</a>も参考になります。</p>
 
 <h2>実務で気をつける4点</h2>
 <h3>1. 単年のROICで判断しない</h3>
