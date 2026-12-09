@@ -145,6 +145,17 @@ td{background:#fff}
 .rel li a{font-weight:600}
 footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:640px){main{margin:0;border-radius:0;padding:30px 18px 40px}h1{font-size:23px}h2{font-size:19px}}
+.video-preview{display:grid;grid-template-columns:minmax(140px,32%) minmax(0,1fr);overflow:hidden;margin:18px 0 32px;border:1px solid #D8E1FA;border-radius:14px;background:#F7F9FF;color:#101A33;text-decoration:none;box-shadow:0 4px 16px rgba(31,67,201,.08)}
+.video-preview:hover{border-color:#2E5BFF;text-decoration:none;box-shadow:0 6px 20px rgba(31,67,201,.16)}
+.video-preview:focus-visible{outline:3px solid #2E5BFF;outline-offset:3px}
+.video-preview__art{display:grid;align-content:center;justify-items:center;gap:10px;min-height:140px;padding:16px;background:linear-gradient(145deg,#101A33,#263E84);color:white}
+.video-preview__play{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:white;color:#1F43C9;font-size:22px;line-height:1}
+.video-preview__art-label{font-size:14px;font-weight:800;letter-spacing:.06em}
+.video-preview__copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:18px 20px}
+.video-preview__title{font-size:17px;line-height:1.5}
+.video-preview__description{font-size:13px;color:#404B64}
+.video-preview__button{margin-top:4px;padding:6px 12px;border-radius:7px;background:#1F43C9;color:white;font-size:13px;font-weight:800}
+@media(max-width:480px){.video-preview{grid-template-columns:1fr}.video-preview__art{min-height:108px}.video-preview__copy{padding:14px 16px}}
 </style>
 <script id="wfe-conv-events">
 /* GA4 key event: outbound click to the Udemy course */
@@ -261,8 +272,18 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <p>WACCは、監査法人、投資家、買い手の財務担当者から確認されることの多い項目です。どの日付のリスクフリーレートを使ったか、どの類似企業からβを取得したか、なぜその資本構成を採用したか。この3点を記録しておけば、後から前提を確認したり、第三者へ説明したりするときにスムーズです。</p>
 
 <h2>WACCを計算して、その前提を説明する</h2>
-<p>投資会議では、WACCが何％かに加えて、なぜその数字を使ったのかを聞かれます。Udemyでは「WACCとCAPM。資本のコストという物差し」を無料で試聴できます。</p>
-<p><a data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">UdemyでWACCの講義を無料試聴する</a></p>
+<p>投資会議では、WACCが何％かに加えて、なぜその数字を使ったのかを聞かれます。</p>
+<a class="video-preview" data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">
+  <span class="video-preview__art" aria-hidden="true">
+    <span class="video-preview__play">▶</span>
+    <span class="video-preview__art-label">WACC × CAPM</span>
+  </span>
+  <span class="video-preview__copy">
+    <strong class="video-preview__title">WACCとCAPM。資本のコストという物差し</strong>
+    <span class="video-preview__description">株主資本コストと負債コストから、WACCをどう求めるか。</span>
+    <span class="video-preview__button">Udemyで無料試聴する <span aria-hidden="true">→</span></span>
+  </span>
+</a>
 
 <h2>よくある誤解</h2>
 <ul>
