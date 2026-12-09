@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>NPVとIRRの違いとは？金額と収益率の使い分けを実務解説 | World Finance Edu</title>
-<meta name="description" content="NPVとIRRの違いを実務目線で解説。NPVの単位は金額、IRRの単位は％です。計算方法、具体例、ハードルレートとの関係、結論が割れたときの判断基準、IRRの落とし穴まで整理します。">
+<title>NPVとIRRの違いをわかりやすく解説｜計算例と投資判断 | World Finance Edu</title>
+<meta name="description" content="NPVは投資で増える価値を金額で、IRRは投資の収益率を％で示します。計算例で違いを比べ、同じ案件で結論が割れた場合の判断とExcelでの計算方法を解説します。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/npv-irr/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="NPVとIRRの違いとは？金額と収益率の使い分けを実務解説">
-<meta property="og:description" content="NPVは金額、IRRは％。違い、計算方法、結論が割れたときの判断基準を実務目線で解説します。">
+<meta property="og:title" content="NPVとIRRの違いをわかりやすく解説｜計算例と投資判断">
+<meta property="og:description" content="NPVは投資で増える価値を金額で、IRRは投資の収益率を％で示します。計算例で違いを比べ、同じ案件で結論が割れた場合の判断とExcelでの計算方法を解説します。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/npv-irr/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/npv-irr.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-"headline": "NPVとIRRの違いとは？金額と収益率の使い分けを実務解説",
-"description": "NPVとIRRの違いを実務目線で解説。NPVの単位は金額、IRRの単位は％です。計算方法、具体例、ハードルレートとの関係、結論が割れたときの判断基準、IRRの落とし穴まで整理します。",
+"headline": "NPVとIRRの違いをわかりやすく解説｜計算例と投資判断",
+"description": "NPVは投資で増える価値を金額で、IRRは投資の収益率を％で示します。計算例で違いを比べ、同じ案件で結論が割れた場合の判断とExcelでの計算方法を解説します。",
       "inLanguage": "ja",
       "author": { "@type": "Person", "name": "潮田 豊幸", "jobTitle": "World Finance Edu 創業者 / 米国公認会計士", "url": "https://worldfinanceedu.com/media/jp/", "sameAs": ["https://x.com/Toyo25805074", "https://note.com/toyo_ushioda", "https://www.linkedin.com/in/toyoyuki-ushioda/", "https://toyoyukiushioda.substack.com/", "https://www.bizreach.jp/column/career-story-08/", "https://executivesdiary.com/2026/08/01/toyoyuki-toyo-ushioda/", "https://www.letsmaestro.com/maestro-articles/meet-the-maestro-toyoyuki", "https://www.rickyfoo.com/toyoyukiushioda"] },
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
@@ -162,6 +162,9 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
+    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  }
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -180,12 +183,11 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › NPVとIRRの違い</div>
-<h1>NPVとIRRの違いとは？金額と収益率の使い分けを実務解説</h1>
+<h1>NPVとIRRの違いをわかりやすく解説｜計算例と投資判断</h1>
 <div class="meta">2026年8月1日公開 · 2026年9月20日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
-<p>設備投資、新規事業、M&A(Mergers and Acquisitions、企業の合併・買収)。会社が大きなお金を使うとき、その判断を数字で支える指標が2つあります。NPV(Net Present Value、正味現在価値)とIRR(Internal Rate of Return、内部収益率)です。</p>
-<p>どちらも「将来のキャッシュフローを現在価値に割り引く」という同じ土台の上に立っています。それでも、同じ案件を評価して結論が逆になることがあります。この記事では、2つの指標の違い、結論が割れる仕組み、そして実務でどちらを優先すべきかを、わかりやすく解説します。</p>
+<p><strong>NPV（正味現在価値）は、投資で増える価値を金額で示します。IRR（内部収益率）は、NPVがゼロになる割引率です。</strong> 同じ資金でどちらか一方を選ぶとき、価値の増加額を重視するなら、各案件のリスクに見合う割引率で求めたNPVを比べます。本文では、<a href="#npv-irr-example">評価が逆になる数値例</a>とExcelでの計算方法を紹介します。</p>
 
 <h2>NPV(正味現在価値)とは</h2>
 <p>NPV(正味現在価値)は、投資が生み出す将来キャッシュフローの現在価値の合計から、初期投資額を引いた金額です。単位は「円」で、価値がいくら増えるかを直接あらわします。</p>
@@ -214,7 +216,7 @@ IRR = NPVをゼロにする割引率<br>
   <tr><td>理論上の優劣</td><td>こちらが正しい</td><td>補助指標</td></tr>
 </table>
 
-<h2>同じ案件で結論が割れる例</h2>
+<h2 id="npv-irr-example">同じ案件で結論が割れる例</h2>
 <p>2つの案件があり、予算の都合でどちらか一方しか実行できないとします。資本コスト(ハードルレート)は8%とします。</p>
 <table>
   <tr><th>案件</th><th>初期投資</th><th>1年後の回収額</th><th>IRR</th><th>NPV(割引率8%)</th></tr>
@@ -247,6 +249,8 @@ IRR = NPVをゼロにする割引率<br>
   <li><b>新興国や新規事業:</b>さらに上乗せ。カントリーリスクや事業の不確実性を反映。</li>
 </ul>
 <p>注意したいのは、ハードルレートを必要以上に高く設定することです。資本コストが6%であるにもかかわらず、ハードルレートを一律15%にすると、本来は企業価値を高める投資まで却下されます。反対に低すぎれば、資本コストに見合わない投資が承認されます。ハードルレートの設定は、事務手続きではなく資本配分の意思決定そのものです。</p>
+
+<p>割引率を設定するときは、<a data-study-link href="/articles/wacc-practice/">WACCの計算式と業種別の目安</a>も参考にしてください。投資後に事業が資本コストを上回る収益を出しているかを見るには、<a data-study-link href="/articles/roic-management/">ROICの計算式とWACCとの比較</a>が役立ちます。</p>
 
 <h2>IRRの3つの落とし穴</h2>
 <h3>1. 投資規模を反映しない</h3>
