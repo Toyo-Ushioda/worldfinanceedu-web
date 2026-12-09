@@ -75,12 +75,16 @@ main{max-width:640px;margin:22px auto 0;padding:0 16px 48px}
 footer{padding:22px 20px 36px;text-align:center;font-size:12.5px;color:#8A90A2}
 footer a{color:#8A90A2}
 @media(max-width:400px){.hero h1{font-size:22px}}
+.study-start{background:#EEF3FF;border-radius:12px;padding:18px 22px;margin:0 0 24px}.study-start h2{margin:0 0 8px;font-size:18px}.study-start ul{padding-left:20px}.study-start a{color:#1F43C9;font-weight:700}
 </style>
 <script id="wfe-conv-events">
 /* GA4 key event: outbound click to the Udemy course */
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
+    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  }
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -103,6 +107,14 @@ document.addEventListener('click', function (e) {
   <p class="cred">執筆:<b>潮田 豊幸</b>(World Finance Edu 代表)。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></p>
 </div>
 <main>
+<section class="box study-start" aria-labelledby="study-start-title">
+  <h2 id="study-start-title">知りたいことから読む</h2>
+  <ul>
+    <li><a data-study-link href="/articles/npv-irr/">投資案件を比較する。NPVとIRRの違い</a></li>
+    <li><a data-study-link href="/articles/wacc-practice/">割引率を決める。WACCの計算式と業種別の目安</a></li>
+    <li><a data-study-link href="/articles/roic-management/">事業の資本効率を測る。ROICとNOPATの計算式</a></li>
+  </ul>
+</section>
 
 <a class="card" href="/articles/cost-of-capital-management/">
   <div class="tx">
