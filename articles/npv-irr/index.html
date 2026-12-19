@@ -46,7 +46,7 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/npv-irr/",
 "datePublished": "2026-08-01",
-"dateModified": "2026-09-20"
+"dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -162,6 +162,8 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
+  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
   if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
     gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
   }
@@ -175,6 +177,17 @@ document.addEventListener('click', function (e) {
   if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
+
+<style>
+.wfe-calc{margin:24px 0;padding:20px;border:1px solid #D8E1FA;background:#F7F9FF;border-radius:12px}
+.wfe-calc h2{margin-top:0}.wfe-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.wfe-inputs label{font-size:14px;font-weight:bold}.wfe-inputs input{box-sizing:border-box;width:100%;padding:9px;margin-top:5px;border:1px solid #A6B4D0;border-radius:6px;background:white;color:#101A33;font:inherit}
+.wfe-result{margin:16px 0 0;padding:12px;background:#E4EBFF;color:#101A33;border-radius:8px;font-weight:bold;line-height:1.8}
+.wfe-course{display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:0;overflow:hidden;margin:20px 0;border:1px solid #D8E1FA;border-radius:12px;background:#F7F9FF;color:#101A33;text-decoration:none}
+.wfe-course:hover{border-color:#2E5BFF;text-decoration:none}.wfe-course-art{display:grid;place-content:center;text-align:center;padding:20px;background:#1B3269;color:white;font-weight:800;font-size:18px}.wfe-course-copy{padding:18px;display:grid;gap:8px}.wfe-course-copy span{color:#34476C;font-size:14px}.wfe-course-copy b{color:#1F43C9}.wfe-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 28px}.wfe-next a{display:block;border:1px solid #D8E1FA;border-radius:9px;padding:12px;text-decoration:none;color:#1F43C9;background:#F7F9FF;font-weight:700}.wfe-next a span{display:block;font-size:13px;font-weight:400;color:#34476C;margin-top:5px}.wfe-next a:hover{border-color:#2E5BFF}
+.wfe-bars{display:grid;gap:9px;margin:15px 0}.wfe-bars div{display:grid;grid-template-columns:62px 1fr 63px;align-items:center;gap:7px;font-size:13px}.wfe-bars i{display:block;height:15px;background:#4268C6;border-radius:3px}.wfe-bars b{text-align:right}
+@media(max-width:480px){.wfe-course{grid-template-columns:1fr}.wfe-course-art{min-height:65px}.wfe-calc{padding:15px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -184,7 +197,7 @@ document.addEventListener('click', function (e) {
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › NPVとIRRの違い</div>
 <h1>NPVとIRRの違いをわかりやすく解説｜計算例と投資判断</h1>
-<div class="meta">2026年8月1日公開 · 2026年9月20日更新 · 潮田 豊幸(World Finance Edu)</div>
+<div class="meta">2026年8月1日公開 · 2026年12月19日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
 <p><strong>NPV（正味現在価値）は、投資で増える価値を金額で示します。IRR（内部収益率）は、NPVがゼロになる割引率です。</strong> 同じ資金でどちらか一方を選ぶとき、価値の増加額を重視するなら、各案件のリスクに見合う割引率で求めたNPVを比べます。本文では、<a href="#npv-irr-example">評価が逆になる数値例</a>とExcelでの計算方法を紹介します。</p>
@@ -194,7 +207,7 @@ document.addEventListener('click', function (e) {
 <div class="box">
 NPV = 各年のキャッシュフローの現在価値の合計 − 初期投資額
 </div>
-<p>判定はシンプルです。NPVがプラスなら、その投資は資本コストを上回るリターンを生み、会社の価値を増やします。マイナスなら価値を減らします。将来キャッシュフローを割り引くという考え方そのものは、<a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>で扱っている企業価値評価とまったく同じです。</p>
+<p>判定はシンプルです。NPVがプラスなら、その投資は資本コストを上回るリターンを生み、会社の価値を増やします。マイナスなら価値を減らします。将来キャッシュフローを割り引くという考え方そのものは、<a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>で扱っている企業価値評価とまったく同じです。</p>
 
 <h2>IRR(内部収益率)とは</h2>
 <p>IRR(内部収益率)は、NPVがちょうどゼロになる割引率のことです。単位は「%」で、その投資の利回りをあらわします。</p>
@@ -296,7 +309,7 @@ IRR = NPVをゼロにする割引率<br>
   <li><b>コミュニケーションと比較にはIRR。</b>案件を横並びで語るときに便利。</li>
   <li><b>回収期間もあわせて見る。</b>何年で投資を回収できるかは、資金繰りとリスク管理の観点で重要。</li>
 </ul>
-<p>そして最も大事なのは、どちらの指標も入力となるキャッシュフロー予測の質を超えられないという点です。事業計画の売上前提が甘ければ、NPVもIRRもきれいな数字を返すだけです。実務でモデルを検証するときは、指標の数字より先に、前提となる数量、単価、コストの積み上げを疑います。決算数値からキャッシュフローを読み解く基本は、<a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で解説しています。</p>
+<p>そして最も大事なのは、どちらの指標も入力となるキャッシュフロー予測の質を超えられないという点です。事業計画の売上前提が甘ければ、NPVもIRRもきれいな数字を返すだけです。実務でモデルを検証するときは、指標の数字より先に、前提となる数量、単価、コストの積み上げを疑います。決算数値からキャッシュフローを読み解く基本は、<a data-study-link href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で解説しています。</p>
 
 <h2>まとめ</h2>
 <ul>
@@ -305,7 +318,7 @@ IRR = NPVをゼロにする割引率<br>
   <li>ハードルレートの出発点はWACC(加重平均資本コスト)。高すぎる設定は良い投資を殺す。</li>
   <li>どちらの指標も、キャッシュフロー予測の質を超える精度は持たない。</li>
 </ul>
-<p>投資判断の指標は、コーポレートファイナンスを学ぶうえで最初に押さえるべき領域です。学ぶ順番については、<a href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a>にまとめています。</p>
+<p>投資判断の指標は、コーポレートファイナンスを学ぶうえで最初に押さえるべき領域です。学ぶ順番については、<a data-study-link href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a>にまとめています。</p>
 
 <h2>よくある質問</h2>
 <h3>Q. ExcelのNPV関数で気をつけることは何ですか?</h3>
@@ -321,12 +334,13 @@ IRR = NPVをゼロにする割引率<br>
 <h3>Q. IRRの落とし穴には何がありますか?</h3>
 <p>3つあります。1つ目は投資規模を反映しないこと。2つ目は、回収したキャッシュをIRRと同じ利回りで再投資できるという非現実的な前提を置いていること。3つ目は、キャッシュフローの符号が何度も入れ替わる案件では解が複数出たり計算できなかったりすることです。NPVならどんなキャッシュフローの形でも必ず1つの答えが出ます。</p>
 
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a></li>
   </ul>
 </div>
 
