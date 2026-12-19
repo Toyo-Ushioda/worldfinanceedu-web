@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>デットとエクイティの違い|資金調達はどちらを選ぶべきか | World Finance Edu</title>
-<meta name="description" content="デット(借入)とエクイティ(増資)の違いを実務目線で解説。返済義務と議決権、なぜエクイティのほうが資本コストが高いのか、借入が使える会社の条件、最適資本構成の考え方と選択の順番まで整理します。">
+<title>デットとエクイティの違いをわかりやすく解説｜借入・増資・資本コストの比較 | World Finance Edu</title>
+<meta name="description" content="デット（借入）とエクイティ（増資）の違いを、返済義務・議決権・資本コストから比較。WACCの計算例と資本構成シミュレーターで理解します。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/debt-vs-equity/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="デットとエクイティの違い|資金調達はどちらを選ぶべきか">
-<meta property="og:description" content="借りるか、出してもらうか。返済義務・議決権・資本コストの違いから、どちらの資金調達を選ぶべきかを実務家が整理します。">
+<meta property="og:title" content="デットとエクイティの違いをわかりやすく解説｜借入・増資・資本コストの比較">
+<meta property="og:description" content="デット（借入）とエクイティ（増資）の違いを、返済義務・議決権・資本コストから比較。WACCの計算例と資本構成シミュレーターで理解します。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/debt-vs-equity/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/debt-vs-equity.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-      "headline": "デットとエクイティの違い|資金調達はどちらを選ぶべきか",
-      "description": "デット(借入)とエクイティ(増資)の違いを実務目線で解説。返済義務と議決権、資本コストの差、最適資本構成の考え方と選択の順番まで整理します。",
+      "headline": "デットとエクイティの違いをわかりやすく解説｜借入・増資・資本コストの比較",
+      "description": "デット（借入）とエクイティ（増資）の違いを、返済義務・議決権・資本コストから比較。WACCの計算例と資本構成シミュレーターで理解します。",
       "inLanguage": "ja",
       "author": {
         "@type": "Person",
@@ -64,7 +64,8 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
         "url": "https://worldfinanceedu.com/"
       },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/debt-vs-equity/",
-      "datePublished": "2026-09-09"
+      "datePublished": "2026-09-09",
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -178,6 +179,9 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
+  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') gtag('event','study_article_click',{source_path:location.pathname,link_url:a.href});
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -188,6 +192,17 @@ document.addEventListener('click', function (e) {
   if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
 }, true);
 </script>
+
+<style>
+.wfe-calc{margin:24px 0;padding:20px;border:1px solid #D8E1FA;background:#F7F9FF;border-radius:12px}
+.wfe-calc h2{margin-top:0}.wfe-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.wfe-inputs label{font-size:14px;font-weight:bold}.wfe-inputs input{box-sizing:border-box;width:100%;padding:9px;margin-top:5px;border:1px solid #A6B4D0;border-radius:6px;background:white;color:#101A33;font:inherit}
+.wfe-result{margin:16px 0 0;padding:12px;background:#E4EBFF;color:#101A33;border-radius:8px;font-weight:bold;line-height:1.8}
+.wfe-course{display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:0;overflow:hidden;margin:20px 0;border:1px solid #D8E1FA;border-radius:12px;background:#F7F9FF;color:#101A33;text-decoration:none}
+.wfe-course:hover{border-color:#2E5BFF;text-decoration:none}.wfe-course-art{display:grid;place-content:center;text-align:center;padding:20px;background:#1B3269;color:white;font-weight:800;font-size:18px}.wfe-course-copy{padding:18px;display:grid;gap:8px}.wfe-course-copy span{color:#34476C;font-size:14px}.wfe-course-copy b{color:#1F43C9}.wfe-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 28px}.wfe-next a{display:block;border:1px solid #D8E1FA;border-radius:9px;padding:12px;text-decoration:none;color:#1F43C9;background:#F7F9FF;font-weight:700}.wfe-next a span{display:block;font-size:13px;font-weight:400;color:#34476C;margin-top:5px}.wfe-next a:hover{border-color:#2E5BFF}
+.wfe-bars{display:grid;gap:9px;margin:15px 0}.wfe-bars div{display:grid;grid-template-columns:62px 1fr 63px;align-items:center;gap:7px;font-size:13px}.wfe-bars i{display:block;height:15px;background:#4268C6;border-radius:3px}.wfe-bars b{text-align:right}
+@media(max-width:480px){.wfe-course{grid-template-columns:1fr}.wfe-course-art{min-height:65px}.wfe-calc{padding:15px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -196,8 +211,8 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › デットとエクイティの違い</div>
-<h1>デットとエクイティの違い|資金調達はどちらを選ぶべきか</h1>
-<div class="meta">2026年9月9日 · 潮田 豊幸(World Finance Edu)</div>
+<h1>デットとエクイティの違いをわかりやすく解説｜借入・増資・資本コストの比較</h1>
+<div class="meta">2026年9月9日公開 · 2026年12月19日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
 <p>事業に必要な資金を用意するとき、選択肢は大きく2つしかありません。銀行などから借りるか、株式を発行して出資してもらうか。前者をデット(Debt、借入による調達)、後者をエクイティ(Equity、株式発行による調達)と呼びます。</p>
@@ -218,15 +233,15 @@ document.addEventListener('click', function (e) {
 
 <h2>なぜエクイティのほうが「高い」のか</h2>
 <p>株主は最後に受け取る立場です。会社がうまくいけば株価上昇という上振れを取れますが、傾けば手元に何も残りません。この不確実さを引き受ける以上、株主は貸し手より高いリターンを求めます。これが株主資本コストで、実務では借入金利の数倍になることも珍しくありません。</p>
-<p>さらに、支払利息は損金として法人税を減らします。同じ100を調達しても、デット(借入による調達)には節税効果がつくため、税引後で見た負担はもう一段軽くなります。会社全体の調達コストを、借入と株式の構成比で加重平均したものがWACC(加重平均資本コスト、Weighted Average Cost of Capital)です。<a href="/articles/wacc-practice/">WACCの求め方と実務の相場感</a>で各パラメータの置き方を整理していますが、この記事の文脈では「借入を混ぜるほどWACCは下がる方向に働く」と押さえれば十分です。</p>
+<p>さらに、支払利息は損金として法人税を減らします。同じ100を調達しても、デット(借入による調達)には節税効果がつくため、税引後で見た負担はもう一段軽くなります。会社全体の調達コストを、借入と株式の構成比で加重平均したものがWACC(加重平均資本コスト、Weighted Average Cost of Capital)です。<a data-study-link href="/articles/wacc-practice/">WACCの求め方と実務の相場感</a>で各パラメータの置き方を整理していますが、この記事の文脈では「借入を混ぜるほどWACCは下がる方向に働く」と押さえれば十分です。</p>
 <div class="box">
 ここで注意したいのは、「エクイティは返さなくていいから安い」という直感が逆だという点です。返済義務がないのは、リスクを株主に肩代わりしてもらっているからで、その対価として高いリターンを期待されています。<b>返済スケジュールという目に見える負担がないだけで、コストが消えたわけではありません。</b>
 </div>
 
-<h2>デットが使える会社、使えない会社</h2>
+<section aria-labelledby="wfe-risk-title" style="margin:32px 0"><h2 id="wfe-risk-title">動画で学ぶ：リスクとリターンの関係</h2><p>なぜ株主が貸し手より高い期待リターンを求めるのか。リスクと期待リターンの基本から考えます。</p><iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI" title="なぜハイリターンにはハイリスクが伴うのか？" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener">YouTubeで視聴する</a></p></section><h2>デットが使える会社、使えない会社</h2>
 <p>ではWACC(加重平均資本コスト)が下がるなら借入だけで調達すればよいかというと、そうはなりません。借入には毎期の返済という固定的な支払いが伴い、業績が落ちた年でも待ってくれないからです。</p>
-<p>借入が適しているのは、返済に充てられる現金を予測しやすい会社です。既存事業の設備更新や、稼働率を見通せる案件など、現金収入の時期を予測できる資金使途は借入に向いています。判断するときは、<a href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF、Free Cash Flow)</a>の水準と安定性を確認してください。</p>
-<p>逆に、黒字化前のスタートアップや、成功確率が読めない新規事業に借入を当てると、事業が立ち上がる前に返済期日が来ます。こうした資金は返済圧力のないエクイティで受けるのが基本です。<a href="/articles/startup-valuation/">スタートアップの企業価値評価</a>で触れたとおり、そもそも売上のない段階では担保も実績もなく、貸し手側が引き受けられません。</p>
+<p>借入が適しているのは、返済に充てられる現金を予測しやすい会社です。既存事業の設備更新や、稼働率を見通せる案件など、現金収入の時期を予測できる資金使途は借入に向いています。判断するときは、<a data-study-link href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF、Free Cash Flow)</a>の水準と安定性を確認してください。</p>
+<p>逆に、黒字化前のスタートアップや、成功確率が読めない新規事業に借入を当てると、事業が立ち上がる前に返済期日が来ます。こうした資金は返済圧力のないエクイティで受けるのが基本です。<a data-study-link href="/articles/startup-valuation/">スタートアップの企業価値評価</a>で触れたとおり、そもそも売上のない段階では担保も実績もなく、貸し手側が引き受けられません。</p>
 <ul>
   <li><b>借入が向く:</b>回収の見通しが立つ設備投資、運転資金、担保にできる資産がある、利益とFCF(フリーキャッシュフロー)が安定している</li>
   <li><b>増資が向く:</b>黒字化前、先行投資が数年続く、失敗の可能性を織り込んだ挑戦、資金以外に株主の知見やネットワークも欲しい</li>
@@ -234,9 +249,9 @@ document.addEventListener('click', function (e) {
 
 <h2>最適資本構成という考え方</h2>
 <p>借入を増やすとWACC(加重平均資本コスト)は節税効果で下がりますが、財務の余裕がなくなるほど倒産のリスクが意識され、貸し手も株主もより高いリターンを求め始めます。下がる力と上がる力が釣り合うところが、理論上いちばん企業価値が高くなる資本構成で、これを最適資本構成と呼びます。</p>
-<p>実務では、この一点を計算で当てにいくことはしません。同業他社の負債比率、格付けを維持できる水準、金融機関が設定する財務制限条項、そして景気が悪化した年でも返済できるかというストレスシナリオ。この4つを見て、耐えられるレンジを決めます。東証の要請以降に注目が集まっている論点も、突き詰めればこの資本の使い方の問題で、<a href="/articles/cost-of-capital-management/">資本コスト経営</a>の記事で背景を扱っています。</p>
+<p>実務では、この一点を計算で当てにいくことはしません。同業他社の負債比率、格付けを維持できる水準、金融機関が設定する財務制限条項、そして景気が悪化した年でも返済できるかというストレスシナリオ。この4つを見て、耐えられるレンジを決めます。東証の要請以降に注目が集まっている論点も、突き詰めればこの資本の使い方の問題で、<a data-study-link href="/articles/cost-of-capital-management/">資本コスト経営</a>の記事で背景を扱っています。</p>
 
-<h2>実務での選び方</h2>
+<section class="wfe-calc" data-wfe-calc="wacc"><h2>資本構成とWACCの計算ツール</h2><p>金利4％、株主資本コスト10％、税率30％、負債比率40％ならWACCは7.12％。負債比率は市場価値ベースのD/(D+E)です。税効果を十分に利用できると仮定します。</p><div class="wfe-inputs"><label>負債コスト（%）<input type="number" step="any" name="debt" value="4" min="0" required></label><label>株主資本コスト（%）<input type="number" step="any" name="equity" value="10" min="0" required></label><label>税率（%）<input type="number" step="any" name="tax" value="30" min="0" max="100" required></label><label>負債比率（%）<input type="number" step="any" name="ratio" value="40" min="0" max="100" required></label></div><p class="wfe-result" role="status" aria-live="polite">税引後負債コスト 2.8% ／ WACC 7.12%</p></section><p>以下は負債比率が高くなるほど借入金利・株主資本コストも高まると仮定した比較例です。実際の最適比率を示すものではありません。</p><table><tr><th>負債比率</th><th>負債コスト</th><th>株主資本コスト</th><th>WACC</th></tr><tr><td>0%</td><td>なし</td><td>10%</td><td>10.00%</td></tr><tr><td>40%</td><td>4%</td><td>10%</td><td>7.12%</td></tr><tr><td>80%</td><td>12%</td><td>20%</td><td>10.72%</td></tr></table><div class="wfe-bars" aria-label="仮定したWACCの比較"><div><span>負債0%</span><span><i style="width:83.33%"></i></span><b>10.00%</b></div><div><span>負債40%</span><span><i style="width:59.33%"></i></span><b>7.12%</b></div><div><span>負債80%</span><span><i style="width:89.33%"></i></span><b>10.72%</b></div></div><p>税率は各ケース30％。詳しい式は<a data-study-link href="/articles/wacc-practice/">WACCの計算方法</a>で確認できます。</p><h2>実務での選び方</h2>
 <p>資金調達の相談を受けたとき、順番に確認するのは次の4点です。金利の高さから入らないのがポイントです。</p>
 <ol>
   <li><b>資金使途は何か。</b>回収の時期が読める投資か、読めない挑戦か。ここでほぼ答えが決まります。</li>
@@ -268,12 +283,13 @@ document.addEventListener('click', function (e) {
   <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
 </div>
 
+<a class="wfe-course" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="article_body"><span class="wfe-course-art" aria-hidden="true">Debt × Equity</span><span class="wfe-course-copy"><strong>財務モデルで資本構成と投資判断を学ぶ</strong><span>負債・資本コスト・ROEの関係を企業ケースで考えます。</span><b>Udemyで講座を見る →</b></span></a><h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/wacc-practice/">WACCの計算方法<span>資本コストを数値例で理解</span></a><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/wacc-practice/">WACC(割引率)の求め方と実務の相場感|何%に設定すべきか</a></li>
-    <li>› <a href="/articles/cost-of-capital-management/">資本コスト経営とは|東証のPBR改善要請で何が変わったのか</a></li>
-    <li>› <a href="/articles/startup-valuation/">スタートアップの企業価値評価|売上のない会社に値段がつく理由</a></li>
+    <li>› <a data-study-link href="/articles/wacc-practice/">WACC(割引率)の求め方と実務の相場感|何%に設定すべきか</a></li>
+    <li>› <a data-study-link href="/articles/cost-of-capital-management/">資本コスト経営とは|東証のPBR改善要請で何が変わったのか</a></li>
+    <li>› <a data-study-link href="/articles/startup-valuation/">スタートアップの企業価値評価|売上のない会社に値段がつく理由</a></li>
   </ul>
 </div>
 
@@ -286,5 +302,27 @@ document.addEventListener('click', function (e) {
 </div>
 </main>
 <footer>© 2026 World Finance Edu. All rights reserved. · <a href="/">worldfinanceedu.com</a></footer>
+
+<script>
+document.querySelectorAll('[data-wfe-calc]').forEach(function(box){
+ var inputs=Array.from(box.querySelectorAll('input')), result=box.querySelector('.wfe-result');
+ function update(){
+  if(inputs.some(function(i){return !i.validity.valid || !Number.isFinite(i.valueAsNumber);})){result.textContent='入力値を確認してください。';return;}
+  var n=Object.fromEntries(inputs.map(function(i){return [i.name,i.valueAsNumber];})), f=function(x){return x.toLocaleString('ja-JP',{maximumFractionDigits:2});}, r;
+  if(box.dataset.wfeCalc==='roic'){
+   if(n.capital<=0){result.textContent='投下資本は正の数を入力してください。';return;}
+   var nopat=n.ebit*(1-n.tax/100), roic=nopat/n.capital*100;
+   r='NOPAT '+f(nopat)+' ／ ROIC '+f(roic)+'% ／ WACCとの差 '+f(roic-n.wacc)+'ポイント';
+  }else if(box.dataset.wfeCalc==='multiple'){
+   var ev=n.ebitda*n.multiple; r='企業価値（EV） '+f(ev)+' ／ 株式価値 '+f(ev-n.debt+n.cash);
+  }else{
+   var d=n.ratio/100, w=n.debt*(1-n.tax/100)*d+n.equity*(1-d);
+   r='税引後負債コスト '+f(n.debt*(1-n.tax/100))+'% ／ WACC '+f(w)+'%';
+  }
+  result.textContent=r;
+ }
+ inputs.forEach(function(i){i.addEventListener('input',update);});update();
+});
+</script>
 </body>
 </html>
