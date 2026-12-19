@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>ROICとは？計算式とNOPATの求め方を数値例で解説 | World Finance Edu</title>
-<meta name="description" content="ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。">
+<title>ROICとは？計算方法をわかりやすく解説｜ROE・WACCとの違いと目安 | World Finance Edu</title>
+<meta name="description" content="ROIC（投下資本利益率）の計算方法をNOPAT、投下資本の具体例と計算ツールで解説。ROEとの違いと、WACCとの比較によるROICの目安も紹介します。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/roic-management/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ROICとは？計算式とNOPATの求め方を数値例で解説">
-<meta property="og:description" content="ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。">
+<meta property="og:title" content="ROICとは？計算方法をわかりやすく解説｜ROE・WACCとの違いと目安">
+<meta property="og:description" content="ROIC（投下資本利益率）の計算方法をNOPAT、投下資本の具体例と計算ツールで解説。ROEとの違いと、WACCとの比較によるROICの目安も紹介します。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/roic-management/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/roic-management.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,14 +39,14 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-      "headline": "ROICとは？計算式とNOPATの求め方を数値例で解説",
-      "description": "ROIC（投下資本利益率）をNOPAT÷投下資本で計算する方法を数値例で解説。NOPATの計算式、ROEとの違い、WACCを上回っているかの見方も整理します。",
+      "headline": "ROICとは？計算方法をわかりやすく解説｜ROE・WACCとの違いと目安",
+      "description": "ROIC（投下資本利益率）の計算方法をNOPAT、投下資本の具体例と計算ツールで解説。ROEとの違いと、WACCとの比較によるROICの目安も紹介します。",
       "inLanguage": "ja",
       "author": { "@type": "Person", "name": "潮田 豊幸", "jobTitle": "World Finance Edu 創業者 / 米国公認会計士", "url": "https://worldfinanceedu.com/media/jp/", "sameAs": ["https://x.com/Toyo25805074", "https://note.com/toyo_ushioda", "https://www.linkedin.com/in/toyoyuki-ushioda/", "https://toyoyukiushioda.substack.com/", "https://www.bizreach.jp/column/career-story-08/", "https://executivesdiary.com/2026/08/01/toyoyuki-toyo-ushioda/", "https://www.letsmaestro.com/maestro-articles/meet-the-maestro-toyoyuki", "https://www.rickyfoo.com/toyoyukiushioda"] },
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/roic-management/",
       "datePublished": "2026-08-07",
-      "dateModified": "2026-09-20"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -162,6 +162,8 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
+  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
   if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
     gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
   }
@@ -175,6 +177,17 @@ document.addEventListener('click', function (e) {
   if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
 }, true);
 </script>
+
+<style>
+.wfe-calc{margin:24px 0;padding:20px;border:1px solid #D8E1FA;background:#F7F9FF;border-radius:12px}
+.wfe-calc h2{margin-top:0}.wfe-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.wfe-inputs label{font-size:14px;font-weight:bold}.wfe-inputs input{box-sizing:border-box;width:100%;padding:9px;margin-top:5px;border:1px solid #A6B4D0;border-radius:6px;background:white;color:#101A33;font:inherit}
+.wfe-result{margin:16px 0 0;padding:12px;background:#E4EBFF;color:#101A33;border-radius:8px;font-weight:bold;line-height:1.8}
+.wfe-course{display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:0;overflow:hidden;margin:20px 0;border:1px solid #D8E1FA;border-radius:12px;background:#F7F9FF;color:#101A33;text-decoration:none}
+.wfe-course:hover{border-color:#2E5BFF;text-decoration:none}.wfe-course-art{display:grid;place-content:center;text-align:center;padding:20px;background:#1B3269;color:white;font-weight:800;font-size:18px}.wfe-course-copy{padding:18px;display:grid;gap:8px}.wfe-course-copy span{color:#34476C;font-size:14px}.wfe-course-copy b{color:#1F43C9}.wfe-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 28px}.wfe-next a{display:block;border:1px solid #D8E1FA;border-radius:9px;padding:12px;text-decoration:none;color:#1F43C9;background:#F7F9FF;font-weight:700}.wfe-next a span{display:block;font-size:13px;font-weight:400;color:#34476C;margin-top:5px}.wfe-next a:hover{border-color:#2E5BFF}
+.wfe-bars{display:grid;gap:9px;margin:15px 0}.wfe-bars div{display:grid;grid-template-columns:62px 1fr 63px;align-items:center;gap:7px;font-size:13px}.wfe-bars i{display:block;height:15px;background:#4268C6;border-radius:3px}.wfe-bars b{text-align:right}
+@media(max-width:480px){.wfe-course{grid-template-columns:1fr}.wfe-course-art{min-height:65px}.wfe-calc{padding:15px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -183,8 +196,8 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › ROICとは</div>
-<h1>ROICとは？計算式とNOPATの求め方を数値例で解説</h1>
-<div class="meta">2026年8月7日公開 · 2026年9月20日更新 · 潮田 豊幸(World Finance Edu)</div>
+<h1>ROICとは？計算方法をわかりやすく解説｜ROE・WACCとの違いと目安</h1>
+<div class="meta">2026年8月7日公開 · 2026年12月19日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
 <p><strong>ROIC（投下資本利益率）は、税引後営業利益（NOPAT）を投下資本で割ったものです。</strong> たとえば営業利益が100億円、税率が30%、投下資本が500億円なら、NOPATは70億円、ROICは14%です。同じ事業のWACCが8%なら、その差は6ポイントです。</p>
@@ -200,7 +213,7 @@ NOPAT(Net Operating Profit After Tax、税引後営業利益) = 営業利益 × 
   <tr><td>調達サイド</td><td>有利子負債 + 自己資本</td><td>お金をどこから集めたか</td></tr>
   <tr><td>運用サイド</td><td>運転資本 + 固定資産</td><td>集めたお金を何に使っているか</td></tr>
 </table>
-<p>貸借対照表(バランスシート)のどちら側から数えるかの違いです。事業部ごとにROICを出すときは、その事業が使っている運転資本と固定資産を積み上げる運用サイドのほうが実務的です。決算書の各表のつながりは<a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で整理しています。</p>
+<p>貸借対照表(バランスシート)のどちら側から数えるかの違いです。事業部ごとにROICを出すときは、その事業が使っている運転資本と固定資産を積み上げる運用サイドのほうが実務的です。決算書の各表のつながりは<a data-study-link href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で整理しています。</p>
 
 <h2>NOPATの求め方。実効税率をどう置くか</h2>
 <p>ROICの分子であるNOPATは、営業利益に (1 − 実効税率) を掛けるだけです。式は単純ですが、実務で毎回議論になるのが実効税率にどの数字を使うかです。</p>
@@ -237,14 +250,14 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
   <li><b>マージンが低い場合:</b>価格政策、製品ミックス、固定費構造の見直し。</li>
   <li><b>回転率が低い場合:</b>在庫や売上債権の圧縮、遊休資産の売却、設備投資の抑制。</li>
 </ul>
-<p>現場に「ROICを上げろ」と言っても動きません。「在庫日数を10日縮めろ」なら動きます。ROICを分解して現場の指標に翻訳することが、資本効率を経営に落とし込む作業の中心です。運転資本がキャッシュに与える影響は<a href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF)とは</a>でも扱っています。</p>
+<p>現場に「ROICを上げろ」と言っても動きません。「在庫日数を10日縮めろ」なら動きます。ROICを分解して現場の指標に翻訳することが、資本効率を経営に落とし込む作業の中心です。運転資本がキャッシュに与える影響は<a data-study-link href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF)とは</a>でも扱っています。</p>
 
 <h2>ROICとWACCのスプレッドが価値を生む</h2>
 <p>ROICは単独では意味を持ちません。比べる相手がいて初めて評価できます。その相手がWACC(Weighted Average Cost of Capital、加重平均資本コスト)、つまり資金の調達コストです。</p>
 <div class="box">
 経済的付加価値 = 投下資本 × (ROIC − WACC)
 </div>
-<p>ROICがWACCを上回っていれば、事業は資金の出し手が求める以上のリターンを生んでいます。下回っていれば、会計上は黒字でも価値を毀損しています。日本企業に「黒字なのに株価が上がらない」会社が多いのは、この差がゼロ近辺、あるいはマイナスだからです。WACCの水準感は<a href="/articles/wacc-practice/">WACCを何%に置くか迷ったら</a>にまとめています。</p>
+<p>ROICがWACCを上回っていれば、事業は資金の出し手が求める以上のリターンを生んでいます。下回っていれば、会計上は黒字でも価値を毀損しています。日本企業に「黒字なのに株価が上がらない」会社が多いのは、この差がゼロ近辺、あるいはマイナスだからです。WACCの水準感は<a data-study-link href="/articles/wacc-practice/">WACCを何%に置くか迷ったら</a>にまとめています。</p>
 <p>事業別に並べると、経営会議の議論が変わります。</p>
 <table>
   <tr><th>事業</th><th>ROIC</th><th>WACC</th><th>スプレッド</th><th>示唆</th></tr>
@@ -254,6 +267,7 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 </table>
 <p>全社合計のROICが9%だとしても、中身はこの3つの合成です。全社の数字だけを見ていると、A事業の稼ぎがC事業の損失を埋めている構造が見えません。事業ポートフォリオの議論は、この分解から始まります。</p>
 
+<h2>ROICの目安は何％？ WACCとの比較で判断する</h2><p>一律の目安はありません。例えばWACCが8％の会社なら、ROICが5％では資本コストを下回り、8％で同水準、12％なら4ポイント上回ります。業種・成長段階・平均投下資本の定義を揃え、複数年で比較することが大切です。</p><table><tr><th>ROIC</th><th>WACC</th><th>差</th></tr><tr><td>5%</td><td>8%</td><td>-3pt</td></tr><tr><td>8%</td><td>8%</td><td>0pt</td></tr><tr><td>12%</td><td>8%</td><td>+4pt</td></tr></table><section class="wfe-calc" data-wfe-calc="roic"><h2>ROIC計算ツール</h2><p>金額の単位を揃えて入力します。投下資本は期首・期末の平均など、比較対象と同じ定義で計算します。</p><div class="wfe-inputs"><label>営業利益<input type="number" step="any" name="ebit" value="120" required></label><label>税率（%）<input type="number" step="any" name="tax" value="25" min="0" max="100" required></label><label>投下資本<input type="number" step="any" name="capital" value="750" min="0" required></label><label>WACC（%）<input type="number" step="any" name="wacc" value="8" min="0" required></label></div><p class="wfe-result" role="status" aria-live="polite">NOPAT 90 ／ ROIC 12% ／ WACCとの差 4ポイント</p></section>
 <section id="risk-return-video" aria-labelledby="risk-return-video-title" style="margin:32px 0;">
   <h2 id="risk-return-video-title">動画で学ぶ：リスクとリターンの関係</h2>
   <p>ROICをWACCと比較する際、投資家が求めるリターンがリスクとどう結びつくかを理解しておくと、資本コストの意味がより明確になります。 GYOSEKIとの共同Udemy講座から、リスクと期待リターンの基本を約9分で解説します。</p>
@@ -275,7 +289,7 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 
 <p>これから行う投資がどれだけ価値を生むかを判断する場合は、<a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと投資判断の数値例</a>も参考になります。</p>
 
-<h2>実務で気をつける4点</h2>
+<a class="wfe-course" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="article_body"><span class="wfe-course-art" aria-hidden="true">ROIC × WACC</span><span class="wfe-course-copy"><strong>企業の資本効率をケースで学ぶ</strong><span>事業モデルの変化と資本コストを財務モデルで考えます。</span><b>Udemyで講座を見る →</b></span></a><h2>実務で気をつける4点</h2>
 <h3>1. 単年のROICで判断しない</h3>
 <p>大型の設備投資をした翌年は、分母だけが先に膨らんでROICは必ず下がります。投資が回収期に入るまでの数年をまとめて見る必要があります。単年で切ると、投資をしない事業部が最も評価される仕組みになってしまいます。</p>
 <h3>2. 高いROICが必ずしも良いとは限らない</h3>
@@ -295,7 +309,7 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
   <tr><td>事業別の算出</td><td>難しい</td><td>できる</td></tr>
   <tr><td>比べる相手</td><td>株主資本コスト</td><td>WACC(加重平均資本コスト)</td></tr>
 </table>
-<p>どちらか一方が優れているわけではありません。株主から見た最終的な成績表はROEであり、そこに至る事業の実力を測るのがROICです。両方を並べて、その差がどこから来ているのかを説明できる状態が理想です。企業価値との関係は<a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは</a>もあわせてご覧ください。</p>
+<p>どちらか一方が優れているわけではありません。株主から見た最終的な成績表はROEであり、そこに至る事業の実力を測るのがROICです。両方を並べて、その差がどこから来ているのかを説明できる状態が理想です。企業価値との関係は<a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは</a>もあわせてご覧ください。</p>
 
 <h2>ROICとROIの違い</h2>
 <p>ROEとの違いはよく話題になりますが、実務でもう一つ混同されやすいのがROI(投資利益率)です。名前は似ていますが、性質がかなり違います。</p>
@@ -334,12 +348,13 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 
 
 
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/wacc-practice/">WACCの計算方法<span>資本コストを数値例で理解</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/npv-irr/">NPVとIRR<span>投資判断の違いを数値例で比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント(投資家の視点)</a></li>
-    <li>› <a href="/articles/wacc-practice/">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a></li>
-    <li>› <a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント(投資家の視点)</a></li>
+    <li>› <a data-study-link href="/articles/wacc-practice/">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
   </ul>
 </div>
 
@@ -352,5 +367,27 @@ ROIC = 売上高NOPATマージン(NOPAT ÷ 売上高) × 投下資本回転率(�
 </div>
 </main>
 <footer>© 2026 World Finance Edu. All rights reserved. · <a href="/">worldfinanceedu.com</a></footer>
+
+<script>
+document.querySelectorAll('[data-wfe-calc]').forEach(function(box){
+ var inputs=Array.from(box.querySelectorAll('input')), result=box.querySelector('.wfe-result');
+ function update(){
+  if(inputs.some(function(i){return !i.validity.valid || !Number.isFinite(i.valueAsNumber);})){result.textContent='入力値を確認してください。';return;}
+  var n=Object.fromEntries(inputs.map(function(i){return [i.name,i.valueAsNumber];})), f=function(x){return x.toLocaleString('ja-JP',{maximumFractionDigits:2});}, r;
+  if(box.dataset.wfeCalc==='roic'){
+   if(n.capital<=0){result.textContent='投下資本は正の数を入力してください。';return;}
+   var nopat=n.ebit*(1-n.tax/100), roic=nopat/n.capital*100;
+   r='NOPAT '+f(nopat)+' ／ ROIC '+f(roic)+'% ／ WACCとの差 '+f(roic-n.wacc)+'ポイント';
+  }else if(box.dataset.wfeCalc==='multiple'){
+   var ev=n.ebitda*n.multiple; r='企業価値（EV） '+f(ev)+' ／ 株式価値 '+f(ev-n.debt+n.cash);
+  }else{
+   var d=n.ratio/100, w=n.debt*(1-n.tax/100)*d+n.equity*(1-d);
+   r='税引後負債コスト '+f(n.debt*(1-n.tax/100))+'% ／ WACC '+f(w)+'%';
+  }
+  result.textContent=r;
+ }
+ inputs.forEach(function(i){i.addEventListener('input',update);});update();
+});
+</script>
 </body>
 </html>
