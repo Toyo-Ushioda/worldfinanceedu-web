@@ -21,12 +21,12 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   gtag('js', new Date());
   if (!window.__wfeNoTrack && !/^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) gtag('config', 'G-N1SFEF5X3H');
 </script>
-<title>PER・PBR・EV/EBITDAとは?マルチプル法による企業価値評価入門 | World Finance Edu</title>
-<meta name="description" content="PER(株価収益率)・PBR(株価純資産倍率)・EV/EBITDA倍率の意味と計算方法、使い分けをわかりやすく解説。マルチプル法(類似会社比較法)で株式や企業の割安・割高を判断する実務の手順も紹介します。">
+<title>マルチプル法とは？企業価値評価の計算方法｜PER・PBR・EV/EBITDAの違い | World Finance Edu</title>
+<meta name="description" content="マルチプル法（類似会社比較法）の計算方法をわかりやすく解説。PER・PBR・EV/EBITDAの使い分けと、企業価値から株式価値を求める計算ツール付き。">
 <link rel="canonical" href="https://worldfinanceedu.com/articles/multiples-valuation/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="PER・PBR・EV/EBITDAとは?マルチプル法による企業価値評価入門">
-<meta property="og:description" content="3つの代表的なバリュエーション倍率の意味・計算方法・使い分けを実務家が解説します。">
+<meta property="og:title" content="マルチプル法とは？企業価値評価の計算方法｜PER・PBR・EV/EBITDAの違い">
+<meta property="og:description" content="マルチプル法（類似会社比較法）の計算方法をわかりやすく解説。PER・PBR・EV/EBITDAの使い分けと、企業価値から株式価値を求める計算ツール付き。">
 <meta property="og:url" content="https://worldfinanceedu.com/articles/multiples-valuation/">
 <meta property="og:image" content="https://worldfinanceedu.com/img/og/multiples-valuation.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,13 +39,14 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
   "@graph": [
     {
       "@type": "Article",
-      "headline": "PER・PBR・EV/EBITDAとは?マルチプル法による企業価値評価入門",
-      "description": "PER・PBR・EV/EBITDA倍率の意味と計算方法、マルチプル法(類似会社比較法)の実務手順を解説。",
+      "headline": "マルチプル法とは？企業価値評価の計算方法｜PER・PBR・EV/EBITDAの違い",
+      "description": "マルチプル法（類似会社比較法）の計算方法をわかりやすく解説。PER・PBR・EV/EBITDAの使い分けと、企業価値から株式価値を求める計算ツール付き。",
       "inLanguage": "ja",
       "author": { "@type": "Person", "name": "潮田 豊幸", "jobTitle": "World Finance Edu 創業者 / 米国公認会計士", "url": "https://worldfinanceedu.com/media/jp/", "sameAs": ["https://x.com/Toyo25805074", "https://note.com/toyo_ushioda", "https://www.linkedin.com/in/toyoyuki-ushioda/", "https://toyoyukiushioda.substack.com/", "https://www.bizreach.jp/column/career-story-08/", "https://executivesdiary.com/2026/08/01/toyoyuki-toyo-ushioda/", "https://www.letsmaestro.com/maestro-articles/meet-the-maestro-toyoyuki", "https://www.rickyfoo.com/toyoyukiushioda"] },
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/multiples-valuation/",
-      "datePublished": "2026-07-31"
+      "datePublished": "2026-07-31",
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -150,6 +151,9 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
+  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
+  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') gtag('event','study_article_click',{source_path:location.pathname,link_url:a.href});
   if (a && typeof gtag === 'function') {
     var target = new URL(a.href);
     if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
@@ -160,6 +164,17 @@ document.addEventListener('click', function (e) {
   if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
+
+<style>
+.wfe-calc{margin:24px 0;padding:20px;border:1px solid #D8E1FA;background:#F7F9FF;border-radius:12px}
+.wfe-calc h2{margin-top:0}.wfe-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.wfe-inputs label{font-size:14px;font-weight:bold}.wfe-inputs input{box-sizing:border-box;width:100%;padding:9px;margin-top:5px;border:1px solid #A6B4D0;border-radius:6px;background:white;color:#101A33;font:inherit}
+.wfe-result{margin:16px 0 0;padding:12px;background:#E4EBFF;color:#101A33;border-radius:8px;font-weight:bold;line-height:1.8}
+.wfe-course{display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:0;overflow:hidden;margin:20px 0;border:1px solid #D8E1FA;border-radius:12px;background:#F7F9FF;color:#101A33;text-decoration:none}
+.wfe-course:hover{border-color:#2E5BFF;text-decoration:none}.wfe-course-art{display:grid;place-content:center;text-align:center;padding:20px;background:#1B3269;color:white;font-weight:800;font-size:18px}.wfe-course-copy{padding:18px;display:grid;gap:8px}.wfe-course-copy span{color:#34476C;font-size:14px}.wfe-course-copy b{color:#1F43C9}.wfe-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 28px}.wfe-next a{display:block;border:1px solid #D8E1FA;border-radius:9px;padding:12px;text-decoration:none;color:#1F43C9;background:#F7F9FF;font-weight:700}.wfe-next a span{display:block;font-size:13px;font-weight:400;color:#34476C;margin-top:5px}.wfe-next a:hover{border-color:#2E5BFF}
+.wfe-bars{display:grid;gap:9px;margin:15px 0}.wfe-bars div{display:grid;grid-template-columns:62px 1fr 63px;align-items:center;gap:7px;font-size:13px}.wfe-bars i{display:block;height:15px;background:#4268C6;border-radius:3px}.wfe-bars b{text-align:right}
+@media(max-width:480px){.wfe-course{grid-template-columns:1fr}.wfe-course-art{min-height:65px}.wfe-calc{padding:15px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -168,8 +183,8 @@ document.addEventListener('click', function (e) {
 </nav>
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › PER・PBR・EV/EBITDAとは</div>
-<h1>PER・PBR・EV/EBITDAとは?マルチプル法による企業価値評価入門</h1>
-<div class="meta">2026年7月31日 · 潮田 豊幸(World Finance Edu)</div>
+<h1>マルチプル法とは？企業価値評価の計算方法｜PER・PBR・EV/EBITDAの違い</h1>
+<div class="meta">2026年7月31日公開 · 2026年12月19日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B の不動産プライベートエクイティでグローバル経営企画責任者を務めた実務家。現在はシンガポールでフラクショナルCFO、エンジェル投資、そして Mentogram School of Finance の Program Director 兼 Founding Partner としてコーポレートファイナンス教育を手がけています。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
 <p>株式や会社の「割安・割高」を判断するとき、実務で最もよく使われるのがマルチプル(倍率)です。PER、PBR、EV/EBITDAという3つの代表的な倍率の意味と計算方法、そして使い分けを、初心者にもわかりやすく解説します。</p>
@@ -222,7 +237,7 @@ EV/EBITDA = 企業価値(EV) ÷ EBITDA(償却前営業利益)
 <p>実務で議論になりやすいのが、現金の扱いです。全額を余剰現金として足し戻すと、事業運営に必要な手元資金まで株主価値に含めることになります。運転に必要な金額を残し、それを超える部分だけを余剰現金とするのが基本ですが、必要額を決める客観的な基準はありません。そのため、買い手は少なめに、売り手は多めに見積もる傾向があります。</p>
 <p>なおPERは分子が株価なので、この調整は要りません。最初から株式価値どうしを比べている指標だからです。EV/EBITDAとPERで作法が違う点を押さえておくと、混乱しにくくなります。</p>
 
-<h2>3つの倍率の使い分け</h2>
+<section class="wfe-calc" data-wfe-calc="multiple"><h2>マルチプル法の計算ツール</h2><p>例えばEBITDAが100、倍率8倍、負債300、現金50なら、EVは800、株式価値は550です。金額の単位を揃えて入力してください。その他の調整項目はないと仮定します。</p><div class="wfe-inputs"><label>EBITDA<input type="number" step="any" name="ebitda" value="100" min="0" required></label><label>EV/EBITDA倍率（倍）<input type="number" step="any" name="multiple" value="8" min="0" required></label><label>有利子負債<input type="number" step="any" name="debt" value="300" min="0" required></label><label>現金（余剰現金と仮定）<input type="number" step="any" name="cash" value="50" min="0" required></label></div><p class="wfe-result" role="status" aria-live="polite">企業価値（EV） 800 ／ 株式価値 550</p></section><h2>3つの倍率の使い分け</h2>
 <table>
   <tr><th>倍率</th><th>向いている場面</th><th>注意点</th></tr>
   <tr><td>PER</td><td>黒字の上場企業の株式比較</td><td>赤字企業に使えない。特別損益に注意</td></tr>
@@ -235,16 +250,16 @@ EV/EBITDA = 企業価値(EV) ÷ EBITDA(償却前営業利益)
   <li><b>類似会社を選ぶ:</b>事業内容、規模、成長性、地域の近い上場企業を5〜10社程度選びます。この選定が結果を最も左右します。</li>
   <li><b>倍率を計算する:</b>各社のPERやEV/EBITDAを計算し、外れ値を除いて中央値やレンジを取ります。</li>
   <li><b>対象会社に当てはめる:</b>対象会社の利益やEBITDAに倍率を掛けて、価値のレンジを算定します。</li>
-  <li><b>DCF法と突き合わせる:</b>理論値であるDCF法の結果と比較し、評価の妥当性を確認します。DCF法の手順は<a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>を参照してください。</li>
+  <li><b>DCF法と突き合わせる:</b>理論値であるDCF法の結果と比較し、評価の妥当性を確認します。DCF法の手順は<a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>を参照してください。</li>
 </ol>
 
 <div class="cta">
   <h2>利益が伸びる見通しを、株価はどこまで織り込んでいるか？</h2>
   <p>PERやPBRを計算したら、次は、その倍率にどんな成長や収益性が織り込まれているかを考えます。講座では、架空の上場不動産会社の事業転換を題材に、株式アナリストが業績予想やシナリオをどう投資判断につなげるかを追います。</p>
-  <a class="btn" data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">Udemyで株式アナリスト編を見る</a>
+  <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
 </div>
 
-<h2>非上場企業に当てはめるときの調整</h2>
+<a class="wfe-course" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="article_body"><span class="wfe-course-art" aria-hidden="true">EV / EBITDA</span><span class="wfe-course-copy"><strong>株式アナリストの視点で企業価値を考える</strong><span>業績予想や事業シナリオをもとに投資判断を学びます。</span><b>Udemyで講座を見る →</b></span></a><section aria-labelledby="wfe-risk-title" style="margin:32px 0"><h2 id="wfe-risk-title">動画で学ぶ：リスクとリターンの関係</h2><p>同じ利益でも、成長性やリスクによって投資家の要求利回りや評価倍率が変わります。ここでは倍率の計算そのものではなく、その背景にあるリスクとリターンを学びます。</p><iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI" title="なぜハイリターンにはハイリスクが伴うのか？" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener">YouTubeで視聴する</a></p></section><h2>非上場企業に当てはめるときの調整</h2>
 <p>マルチプル法は上場企業の市場価格を借りてくる手法なので、非上場企業にそのまま当てると価値が高めに出ます。いつでも市場で売買できるという上場企業の性質が、倍率に織り込まれているためです。</p>
 <p>そこで実務では、非流動性ディスカウント(すぐに売却できないことによる減価)を掛けます。水準は案件や参照するデータによって幅がありますが、20%から30%程度が引き合いに出されることが多いです。</p>
 <p>逆方向の調整もあります。会社の支配権ごと移る取引では、経営を自由に動かせる価値としてコントロールプレミアムが上乗せされます。少数株式の売買なのか、経営権ごとの譲渡なのかで、当てるべき水準が変わるということです。</p>
@@ -261,7 +276,7 @@ EV/EBITDA = 企業価値(EV) ÷ EBITDA(償却前営業利益)
   <li>マルチプル法は、似た会社の市場評価を倍率で当てはめる企業価値評価の手法。</li>
   <li>PERは利益、PBRは純資産、EV/EBITDAは資本構成に中立な収益力に注目する。</li>
   <li>倍率は単独で使わず、類似会社の選定とDCF法との突き合わせが実務の基本。</li>
-  <li>まだ利益が出ていない会社には倍率がそのまま使えないため、<a href="/articles/startup-valuation/">スタートアップの企業価値評価</a>では別の考え方を取ります。</li>
+  <li>まだ利益が出ていない会社には倍率がそのまま使えないため、<a data-study-link href="/articles/startup-valuation/">スタートアップの企業価値評価</a>では別の考え方を取ります。</li>
 </ul>
 
 <h2>よくある質問</h2>
@@ -278,13 +293,14 @@ EV/EBITDA = 企業価値(EV) ÷ EBITDA(償却前営業利益)
 <h3>Q. マルチプル法で結果を最も左右するのは何ですか?</h3>
 <p>類似会社の選定です。事業内容、規模、成長性、地域の近い上場企業を5社から10社程度選び、各社の倍率を計算して外れ値を除いた中央値やレンジを取ります。最後にDCF法の結果と突き合わせて、評価の妥当性を確認します。</p>
 
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/dcf-method/">DCF法による企業価値評価<span>将来キャッシュフローから価値を計算</span></a><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/corporate-valuation/">企業価値評価の全体像<span>3つの評価方法の使い分け</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a></li>
-    <li>› <a href="/articles/startup-valuation/">スタートアップの企業価値評価|売上のない会社に値段がつく理由</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a></li>
+    <li>› <a data-study-link href="/articles/startup-valuation/">スタートアップの企業価値評価|売上のない会社に値段がつく理由</a></li>
   </ul>
 </div>
 
@@ -297,5 +313,27 @@ EV/EBITDA = 企業価値(EV) ÷ EBITDA(償却前営業利益)
 </div>
 </main>
 <footer>© 2026 World Finance Edu. All rights reserved. · <a href="/">worldfinanceedu.com</a></footer>
+
+<script>
+document.querySelectorAll('[data-wfe-calc]').forEach(function(box){
+ var inputs=Array.from(box.querySelectorAll('input')), result=box.querySelector('.wfe-result');
+ function update(){
+  if(inputs.some(function(i){return !i.validity.valid || !Number.isFinite(i.valueAsNumber);})){result.textContent='入力値を確認してください。';return;}
+  var n=Object.fromEntries(inputs.map(function(i){return [i.name,i.valueAsNumber];})), f=function(x){return x.toLocaleString('ja-JP',{maximumFractionDigits:2});}, r;
+  if(box.dataset.wfeCalc==='roic'){
+   if(n.capital<=0){result.textContent='投下資本は正の数を入力してください。';return;}
+   var nopat=n.ebit*(1-n.tax/100), roic=nopat/n.capital*100;
+   r='NOPAT '+f(nopat)+' ／ ROIC '+f(roic)+'% ／ WACCとの差 '+f(roic-n.wacc)+'ポイント';
+  }else if(box.dataset.wfeCalc==='multiple'){
+   var ev=n.ebitda*n.multiple; r='企業価値（EV） '+f(ev)+' ／ 株式価値 '+f(ev-n.debt+n.cash);
+  }else{
+   var d=n.ratio/100, w=n.debt*(1-n.tax/100)*d+n.equity*(1-d);
+   r='税引後負債コスト '+f(n.debt*(1-n.tax/100))+'% ／ WACC '+f(w)+'%';
+  }
+  result.textContent=r;
+ }
+ inputs.forEach(function(i){i.addEventListener('input',update);});update();
+});
+</script>
 </body>
 </html>

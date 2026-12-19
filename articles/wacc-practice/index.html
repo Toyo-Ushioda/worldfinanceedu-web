@@ -46,7 +46,7 @@ document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});}})();
       "publisher": { "@type": "Organization", "name": "World Finance Edu", "url": "https://worldfinanceedu.com/" },
       "mainEntityOfPage": "https://worldfinanceedu.com/articles/wacc-practice/",
 "datePublished": "2026-08-05",
-"dateModified": "2026-12-09"
+"dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -162,6 +162,8 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
+  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
   if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
     gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
   }
@@ -175,6 +177,17 @@ document.addEventListener('click', function (e) {
   if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
+
+<style>
+.wfe-calc{margin:24px 0;padding:20px;border:1px solid #D8E1FA;background:#F7F9FF;border-radius:12px}
+.wfe-calc h2{margin-top:0}.wfe-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.wfe-inputs label{font-size:14px;font-weight:bold}.wfe-inputs input{box-sizing:border-box;width:100%;padding:9px;margin-top:5px;border:1px solid #A6B4D0;border-radius:6px;background:white;color:#101A33;font:inherit}
+.wfe-result{margin:16px 0 0;padding:12px;background:#E4EBFF;color:#101A33;border-radius:8px;font-weight:bold;line-height:1.8}
+.wfe-course{display:grid;grid-template-columns:minmax(120px,28%) 1fr;gap:0;overflow:hidden;margin:20px 0;border:1px solid #D8E1FA;border-radius:12px;background:#F7F9FF;color:#101A33;text-decoration:none}
+.wfe-course:hover{border-color:#2E5BFF;text-decoration:none}.wfe-course-art{display:grid;place-content:center;text-align:center;padding:20px;background:#1B3269;color:white;font-weight:800;font-size:18px}.wfe-course-copy{padding:18px;display:grid;gap:8px}.wfe-course-copy span{color:#34476C;font-size:14px}.wfe-course-copy b{color:#1F43C9}.wfe-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 28px}.wfe-next a{display:block;border:1px solid #D8E1FA;border-radius:9px;padding:12px;text-decoration:none;color:#1F43C9;background:#F7F9FF;font-weight:700}.wfe-next a span{display:block;font-size:13px;font-weight:400;color:#34476C;margin-top:5px}.wfe-next a:hover{border-color:#2E5BFF}
+.wfe-bars{display:grid;gap:9px;margin:15px 0}.wfe-bars div{display:grid;grid-template-columns:62px 1fr 63px;align-items:center;gap:7px;font-size:13px}.wfe-bars i{display:block;height:15px;background:#4268C6;border-radius:3px}.wfe-bars b{text-align:right}
+@media(max-width:480px){.wfe-course{grid-template-columns:1fr}.wfe-course-art{min-height:65px}.wfe-calc{padding:15px}}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -184,7 +197,7 @@ document.addEventListener('click', function (e) {
 <main>
 <div class="crumb"><a href="/">ホーム</a> › <a href="/articles/">AI時代に生き残るファイナンス　学習コラム</a> › WACCの求め方</div>
 <h1>WACCの計算方法をわかりやすく解説｜計算式・具体例・業種別の目安</h1>
-<div class="meta">2026年8月5日公開 · 2026年12月9日更新 · 潮田 豊幸(World Finance Edu)</div>
+<div class="meta">2026年8月5日公開 · 2026年12月19日更新 · 潮田 豊幸(World Finance Edu)</div>
 <div class="abio">著者:<b>潮田 豊幸</b>。運用資産 US$125B のグローバル企業でFP&amp;A責任者を務め、複数の国と事業を横断する企業価値評価や投資判断に携わってきました。現在はシンガポールでCFO、フラクショナルCFO、コーポレートファイナンス教育に取り組んでいます。米国公認会計士(USCPA)、INSEAD Global Executive MBA。 <a href="/media/jp/">経歴・登壇・審査員の実績 ›</a></div>
 
 <p><strong>WACC（加重平均資本コスト）は、株主資本コストと税引後の負債コストを、調達比率で加重平均して求めます。</strong> 株主資本60％、負債40％の会社を例に、<a href="#wacc-example">WACCが5.92％になるまでの計算</a>を3ステップで説明します。後半では、ベータや株式リスクプレミアムの置き方、業種別の目安も解説します。</p>
@@ -257,7 +270,7 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
   <tr><td>8%</td><td>1,429億円</td><td>−29%</td></tr>
   <tr><td>9%</td><td>1,250億円</td><td>−38%</td></tr>
 </table>
-<p>WACCが1%変わるだけで、企業価値は2割近く変動します。事業計画を細かく作り込んでも、割引率の前提が1%違えば、計算結果への影響はそれを上回ることがあります。そのため実務では、単一のWACCから算出した企業価値だけを結論とせず、たとえば7〜9%の範囲で感応度表を作り、企業価値の幅を確認したうえで判断します。この考え方は<a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>でも触れています。</p>
+<p>WACCが1%変わるだけで、企業価値は2割近く変動します。事業計画を細かく作り込んでも、割引率の前提が1%違えば、計算結果への影響はそれを上回ることがあります。そのため実務では、単一のWACCから算出した企業価値だけを結論とせず、たとえば7〜9%の範囲で感応度表を作り、企業価値の幅を確認したうえで判断します。この考え方は<a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>でも触れています。</p>
 
 <section id="risk-return-video" aria-labelledby="risk-return-video-title" style="margin:32px 0;">
   <h2 id="risk-return-video-title">動画で学ぶ：リスクとリターンの関係</h2>
@@ -287,9 +300,9 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 
 <h2>実務で迷ったときの決め方</h2>
 <h3>1. 社内で1つに固定する</h3>
-<p>投資判断に使うハードルレートは、案件ごとに再計算するより、全社で共通の水準を決めて年1回見直すほうがうまく回ります。案件ごとに変更できると、承認したい案件だけWACCを低く設定する余地が生まれるからです。ハードルレートと投資判断の関係は<a href="/articles/npv-irr/">NPVとIRRの違いと使い分け</a>で詳しく整理しています。</p>
+<p>投資判断に使うハードルレートは、案件ごとに再計算するより、全社で共通の水準を決めて年1回見直すほうがうまく回ります。案件ごとに変更できると、承認したい案件だけWACCを低く設定する余地が生まれるからです。ハードルレートと投資判断の関係は<a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと使い分け</a>で詳しく整理しています。</p>
 <h3>2. リスクは割引率ではなくキャッシュフローで調整する</h3>
-<p>「この事業はリスクが高いからWACCに3%上乗せする」という調整は、一見すると合理的ですが、3%とする根拠を説明するのが難しくなります。事業固有のリスクは、割引率にまとめて上乗せするのではなく、売上や費用などのキャッシュフロー予測に複数のシナリオを設けて反映するほうが、前提が明確になります。フリーキャッシュフローの作り方は<a href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF)とは</a>を参照してください。</p>
+<p>「この事業はリスクが高いからWACCに3%上乗せする」という調整は、一見すると合理的ですが、3%とする根拠を説明するのが難しくなります。事業固有のリスクは、割引率にまとめて上乗せするのではなく、売上や費用などのキャッシュフロー予測に複数のシナリオを設けて反映するほうが、前提が明確になります。フリーキャッシュフローの作り方は<a data-study-link href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF)とは</a>を参照してください。</p>
 <h3>3. 出した数字を第三者に説明できる形で残す</h3>
 <p>WACCは、監査法人、投資家、買い手の財務担当者から確認されることの多い項目です。どの日付のリスクフリーレートを使ったか、どの類似企業からβを取得したか、なぜその資本構成を採用したか。この3点を記録しておけば、後から前提を確認したり、第三者へ説明したりするときにスムーズです。</p>
 
@@ -311,7 +324,7 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <ul>
   <li><b>「無借金だからWACCは低い」:</b>逆です。負債は株式より資本コストが低く、節税効果もあるため、無借金企業のWACCは株主資本コストそのものになり、むしろ高くなります。</li>
   <li><b>「借入を増やせばWACCは下がり続ける」:</b>ある水準を超えると信用リスクが高まり、負債コストも株主資本コストも上昇します。借入を増やすほどWACCが下がるわけではありません。</li>
-  <li><b>「WACCは1つに決まる正解がある」:</b>ありません。合理的な前提の置き方が複数ある以上、答えはレンジです。<a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは</a>で述べたとおり、複数手法との突き合わせが前提になります。</li>
+  <li><b>「WACCは1つに決まる正解がある」:</b>ありません。合理的な前提の置き方が複数ある以上、答えはレンジです。<a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは</a>で述べたとおり、複数手法との突き合わせが前提になります。</li>
 </ul>
 
 <h2>まとめ</h2>
@@ -335,12 +348,13 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <h3>Q. WACCの計算でよくある間違いは何ですか?</h3>
 <p>定番は3つです。βの取り違え、負債比率に時価ではなく簿価を使ってしまうこと、税率が実効税率になっていないことです。結果が業種の目安レンジから大きく外れたときは、この3点から確認してください。</p>
 
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a href="/articles/npv-irr/">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
   </ul>
 </div>
 
