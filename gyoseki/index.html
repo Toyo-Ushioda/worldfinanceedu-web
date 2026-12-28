@@ -474,6 +474,23 @@ footer .fb .x { color: var(--accent-lt); padding: 0 5px; }
 @media (max-width: 620px) {
   .case-gallery { grid-template-columns: 1fr; }
 }
+/* LP improvement preview: existing visual system */
+.hero {padding-top:76px;padding-bottom:64px;}
+.hero-kicker {letter-spacing:1px;margin-bottom:24px;}
+.hero-sub {max-width:720px;color:#C4CCDE;margin-top:20px;}
+.hero-cta-row {margin-top:28px;gap:16px;}
+.hero-secondary {color:var(--white);text-underline-offset:4px;font-weight:700;position:relative;z-index:1;}
+.hero-meta {margin-top:34px;}
+.hero-proof {margin-top:26px;color:#BCC3D8;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;}
+.hero-proof strong {color:var(--white);}
+#curriculum {scroll-margin-top:90px;}
+.sample {padding:72px 0;background:#fff;}
+.sample-video {max-width:760px;margin-top:24px;}
+.sample-video iframe {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px;}
+.sample-link {margin-top:12px;font-size:14px;}
+.sample-link a {color:var(--accent-dk);font-weight:700;}
+@media(max-width:620px){.hero{padding:54px 0 44px}.hero-kicker{font-size:12px;margin-bottom:16px}.hero h1{font-size:26px;line-height:1.55}.hero-deck{margin-top:18px}.hero-meta{margin-top:24px}.hero-meta div{padding:9px 0}.hero-proof{grid-template-columns:1fr;gap:8px}.hero-cta-row .btn-main{padding:14px 16px;letter-spacing:0;font-size:14px;max-width:100%}.sample{padding:48px 0}.container{padding:0 20px;}.header-inner{gap:8px;padding:12px 16px}.header-cta{padding:8px 10px;letter-spacing:0;white-space:nowrap;}}
+
 </style>
 
 <script id="wfe-conv-events">
@@ -481,8 +498,11 @@ footer .fb .x { color: var(--accent-lt); padding: 0 5px; }
 document.addEventListener('click', function (e) {
   if (window.__wfeNoTrack) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-  if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
+  if (!a || typeof gtag !== 'function') return;
+  var target = new URL(a.href);
+  var params = {link_url: target.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition || 'lp_other'};
+  if (target.hostname === 'www.udemy.com' || target.hostname === 'udemy.com') gtag('event', 'udemy_click', params);
+  if (target.hostname === 'www.youtube.com' && a.dataset.videoId) gtag('event', 'youtube_click', Object.assign(params,{video_id:a.dataset.videoId}));
 }, true);
 </script>
 <script type="application/ld+json">
@@ -574,31 +594,31 @@ document.addEventListener('click', function (e) {
 <header>
   <div class="header-inner">
     <div class="brand">GYOSEKI<span class="x">×</span>World Finance Edu</div>
-    <a class="header-cta" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">Udemyで講座を見る</a>
+    <a class="header-cta" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="lp_header">Udemyで講座を見る</a>
   </div>
 </header>
 
 <!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero">
   <div class="container">
-    <div class="hero-kicker"><span class="dot"></span>GYOSEKI × WORLD FINANCE EDU JOINT PROGRAM ON UDEMY</div>
+    <div class="hero-kicker"><span class="dot"></span>財務・経営企画・投資関連職を目指す方へ</div>
     <h1 class="rv">〖コーポレートファイナンス〗<wbr>企業価値評価と財務モデリング</h1>
-    <p class="hero-deck rv">CFOの経営戦略 <span class="acc">×</span> 株式アナリストの投資判断</p>
+    <p class="hero-deck rv">同じ企業を、CFOと株式アナリストの立場から分析する。</p>
     <p class="hero-sub rv">
-      同じ企業を、経営と投資の二つの視点から分析する。
-      架空の上場不動産会社を題材に、CFOは事業転換を通じて企業価値をどう高めるかを考え、
-      株式アナリストは事業の実力、計画の実現性、株価を見極めます。
+      財務諸表やWACC・IRRの知識を、実際の経営判断や投資判断にどうつなげるか。
+      架空の上場不動産会社の事業転換を題材に、Excelの財務モデルを使って、企業価値を高める経営戦略と投資家による評価を学びます。
     </p>
     <div class="hero-cta-row rv">
-      <a class="btn-main" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">Udemyで講座を見る</a>
-      <span class="cta-note">Udemyで公開中。<br>カリキュラムと受講料は講座ページでご確認ください。</span>
+      <a class="btn-main" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="lp_hero">Udemyでカリキュラム・受講料を見る</a>
+      <a class="hero-secondary" href="#curriculum">講座内容・Excel演習を見る</a>
     </div>
   </div>
   <div class="hero-meta rv">
     <div><b>約6時間</b>のオンデマンド講座</div>
     <div><b>全6セクション</b>で一社のケースを分析</div>
-    <div><b>Udemyで公開中</b>財務モデルとExcel演習10問付き</div>
+    <div><b>財務モデル・Excel演習10問</b>Udemyで公開中</div>
   </div>
+  <div class="container hero-proof rv"><p><strong>潮田豊幸</strong>｜GLP・Mapletreeで経営企画・財務の実務を経験</p><p><strong>加藤寛之</strong>｜株式リサーチ・ヘッジファンドでの運用実務を経験</p></div>
 </section>
 
 <!-- ═══════════════ 02 CONCEPT ═══════════════ -->
@@ -667,8 +687,17 @@ document.addEventListener('click', function (e) {
   </div>
 </section>
 
+<section class="sample" id="lecture-sample" aria-labelledby="lecture-sample-title">
+  <div class="container">
+    <h2 id="lecture-sample-title" class="sec-title">無料の講義サンプル：リスクとリターンの関係</h2>
+    <p class="sec-lead">なぜ高いリターンが期待される投資には、高いリスクが伴うのか。資本コストや投資判断を理解するための基本を、講師の解説で確認できます。</p>
+    <div class="sample-video"><iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI?enablejsapi=1&amp;origin=https%3A%2F%2Fworldfinanceedu.com" title="リスクとリターンの関係：講義サンプル" loading="lazy" width="1280" height="720" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="sample-link"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener" data-cta-position="lp_sample" data-video-id="eKzf7fyX7bI">YouTubeで視聴する</a></p>
+  </div>
+</section>
+
 <!-- ═══════════════ 04 CURRICULUM ═══════════════ -->
-<section class="curr">
+<section class="curr" id="curriculum">
   <div class="container">
     <div class="sec-head rv">
       <div class="sec-no">03 / CURRICULUM</div>
@@ -798,7 +827,7 @@ document.addEventListener('click', function (e) {
     <h2 class="rv">企業価値評価を、<br>一社のケースから学ぶ</h2>
     <p class="rv">財務モデルとExcel演習を使い、CFOと株式アナリストが同じ企業をどう分析するかを学べます。</p>
     <div class="rv">
-      <a class="btn-main" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">Udemyで講座を見る</a>
+      <a class="btn-main" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921" data-cta-position="lp_final">Udemyで講座を見る</a>
       <span class="cta-note">カリキュラム・受講料・お申し込みはUdemyへ</span>
     </div>
   </div>
