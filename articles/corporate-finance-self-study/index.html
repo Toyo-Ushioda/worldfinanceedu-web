@@ -198,18 +198,24 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:640px){main{margin:0;border-radius:0;padding:30px 18px 40px}h1{font-size:23px}h2{font-size:19px}}
 </style>
 <script id="wfe-conv-events">
-/* GA4 key event: outbound click to the Udemy course */
+/* GA4: distinguish article, course and YouTube link clicks. Embedded video events remain with enhanced measurement. */
 document.addEventListener('click', function (e) {
-  if (window.__wfeNoTrack) return;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-  if (a && typeof gtag === 'function') {
-    var target = new URL(a.href);
-    if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
-      gtag('event', 'course_lp_click', { source_path: location.pathname, link_url: target.href });
-    }
+  if (!a || typeof gtag !== 'function') return;
+  var target = new URL(a.href);
+  var params = {source_path: location.pathname, link_url: target.href, cta_position: a.dataset.ctaPosition || 'article_body'};
+  if (/^(www\.)?youtube\.com$/.test(target.hostname)) {
+    var id = target.searchParams.get('v');
+    if (id) params.video_id = id;
+    gtag('event', 'youtube_click', params);
+  } else if (/(^|\.)udemy\.com$/.test(target.hostname)) {
+    gtag('event', 'udemy_click', params);
+  } else if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
+    gtag('event', 'course_lp_click', params);
+  } else if (a.hasAttribute('data-study-link')) {
+    gtag('event', 'study_article_click', params);
   }
-  if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
 }, true);
 </script>
 </head>
@@ -238,19 +244,25 @@ document.addEventListener('click', function (e) {
 
 <h2>学ぶべき4つのテーマと順番</h2>
 <h3>ステップ1:決算書を読めるようにする(前提)</h3>
-<p>ファイナンスの入力データは財務諸表です。損益計算書(PL)、貸借対照表(BS)、キャッシュフロー計算書(CF)のつながりを理解していないと、その先が積み上がりません。まずは<a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>から始めてください。簿記3級レベルの知識があれば十分です。</p>
+<p>ファイナンスの入力データは財務諸表です。損益計算書(PL)、貸借対照表(BS)、キャッシュフロー計算書(CF)のつながりを理解していないと、その先が積み上がりません。まずは<a data-study-link href="/articles/financial-statements-basics/" data-cta-position="article_body">決算書の読み方|初心者が最初に見るべき3つのポイント</a>から始めてください。簿記3級レベルの知識があれば十分です。</p>
 <h3>ステップ2:お金の時間的価値と資本コスト</h3>
-<p>「今日の100万円は1年後の100万円より価値が高い」という時間的価値の概念と、投資家が要求するリターンである資本コスト(WACC、加重平均資本コスト)。この2つがファイナンス全体の土台です。ここを飛ばして手法だけ覚えると、必ずどこかで行き詰まります。実務でWACCを具体的に何%に置くかは<a href="/articles/wacc-practice/">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a>で整理しています。</p>
+<p>「今日の100万円は1年後の100万円より価値が高い」という時間的価値の概念と、投資家が要求するリターンである資本コスト(WACC、加重平均資本コスト)。この2つがファイナンス全体の土台です。ここを飛ばして手法だけ覚えると、必ずどこかで行き詰まります。実務でWACCを具体的に何%に置くかは<a data-study-link href="/articles/wacc-practice/" data-cta-position="article_body">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a>で整理しています。</p>
 <h3>ステップ3:投資判断(NPV・IRR)</h3>
-<p>NPV(正味現在価値)とIRR(内部収益率)は、「この投資をやるべきか」を判断する道具です。NPVがプラスなら価値を生む投資、IRRが資本コストを上回るなら合格、という判断軸は、設備投資からM&A、不動産投資まで共通です。Excelで簡単な投資判断モデルを自分で組んでみるのが最速の練習になります。実務では2つの指標で結論が割れることがあり、そのときどちらを取るかは<a href="/articles/npv-irr/">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a>で解説しています。</p>
+<p>NPV(正味現在価値)とIRR(内部収益率)は、「この投資をやるべきか」を判断する道具です。NPVがプラスなら価値を生む投資、IRRが資本コストを上回るなら合格、という判断軸は、設備投資からM&A、不動産投資まで共通です。Excelで簡単な投資判断モデルを自分で組んでみるのが最速の練習になります。実務では2つの指標で結論が割れることがあり、そのときどちらを取るかは<a data-study-link href="/articles/npv-irr/" data-cta-position="article_body">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a>で解説しています。</p>
 <h3>ステップ4:企業価値評価(バリュエーション)</h3>
-<p>仕上げが企業価値評価です。DCF法で理論値を計算し、PERやEV/EBITDAといったマルチプルで市場と突き合わせる。ここまで来ると、M&Aのニュースも株価も「価値」の言葉で読めるようになります。<a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法</a>で全体像をつかめます。DCF法に入れるキャッシュフローそのものの作り方は<a href="/articles/free-cash-flow/">フリーキャッシュフローがマイナスの会社は危ないのか|FCFの読み方</a>で扱っています。</p>
+<p>仕上げが企業価値評価です。DCF法で理論値を計算し、PERやEV/EBITDAといったマルチプルで市場と突き合わせる。ここまで来ると、M&Aのニュースも株価も「価値」の言葉で読めるようになります。<a data-study-link href="/articles/corporate-valuation/" data-cta-position="article_body">企業価値評価(バリュエーション)とは?3つの計算方法</a>で全体像をつかめます。DCF法に入れるキャッシュフローそのものの作り方は<a data-study-link href="/articles/free-cash-flow/" data-cta-position="article_body">フリーキャッシュフローがマイナスの会社は危ないのか|FCFの読み方</a>で扱っています。</p>
+
+<div class="cta">
+  <h2>学んだ知識を一つの企業ケースでつなげる。</h2>
+  <p>NPV・IRR・WACCから財務モデル、ROE改善、株式分析まで。独学で学んだ知識を、一社のケースで使ってみませんか。 GYOSEKI × World Finance Eduのオンライン講座「企業価値評価を二つの視点で」。財務モデルとExcel演習10問付きです。</p>
+  <a class="btn" href="/gyoseki/" data-cta-position="article_body">講座の内容・教材を見る</a>
+</div>
 
 <section id="risk-return-video" aria-labelledby="risk-return-video-title" style="margin:32px 0;">
   <h2 id="risk-return-video-title">動画で学ぶ：リスクとリターンの関係</h2>
   <p>ファイナンスの学習を始める際は、リスクと期待リターンの関係を理解すると、資本コストや投資判断の考え方につながります。 GYOSEKIとの共同Udemy講座から、リスクと期待リターンの基本を約9分で解説します。</p>
   <iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI?enablejsapi=1&amp;origin=https%3A%2F%2Fworldfinanceedu.com" title="なぜハイリターンにはハイリスクが伴うのか？" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener">YouTubeで視聴する</a></p>
+  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener" data-cta-position="post_video">YouTubeで視聴する</a></p>
 </section>
 
 <h2>財務3表をどの順番で読むか</h2>
@@ -262,7 +274,7 @@ document.addEventListener('click', function (e) {
   <tr><td>調整のつながり</td><td>PLの減価償却費</td><td>CFの営業活動で足し戻される</td></tr>
 </table>
 <p>学習では、PL、BS、CFの順で説明されることが多くあります。一方、実務で会社を分析するときは、BSから確認する人も少なくありません。BSには会社がこれまで積み上げてきた資産・負債・資本が表れ、PLは一定期間の業績を示すためです。</p>
-<p>ただ、簿記に触れた経験がない場合はPLから入ったほうが挫折しにくいという声もよく聞きます。どちらが正解というより、自分がどちらに馴染めるかで選んでよい部分だと考えられます。3表それぞれの読み方は<a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で扱っています。</p>
+<p>ただ、簿記に触れた経験がない場合はPLから入ったほうが挫折しにくいという声もよく聞きます。どちらが正解というより、自分がどちらに馴染めるかで選んでよい部分だと考えられます。3表それぞれの読み方は<a data-study-link href="/articles/financial-statements-basics/" data-cta-position="article_body">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で扱っています。</p>
 
 <h2>独学にかかる期間の目安</h2>
 <p>どのくらいで一通り終わるか、という質問をよく受けます。前提知識と週にとれる時間で大きく変わるので一概には言えないのですが、目安がないと計画も立てにくいので、社会人が週5時間ほど確保できる場合のおおよその感覚を置いておきます。</p>
@@ -292,7 +304,7 @@ document.addEventListener('click', function (e) {
   <tr><td>オンライン講座(Udemyなど)</td><td>全体像を短時間でつかむ、実務家の思考に触れる</td><td>講座の質に差がある</td></tr>
   <tr><td>実践(自分で計算する)</td><td>知識の定着。実際の企業の決算で試す</td><td>フィードバックが得にくい</td></tr>
 </table>
-<p>教科書では、マッキンゼーの「企業価値評価」が世界標準の定番です。ただし通読する本ではなく、辞書として使うのが現実的です。独学で最も効率が良いのは、オンライン講座で全体像を短時間でつかんでから、実際の企業の決算書で自分で計算してみて、わからない箇所を教科書で補う、という順番です。一社のケースで学んだ知識を使いたい方には、<a href="/gyoseki/">オンライン講座「企業価値評価を二つの視点で」</a>も用意しています。</p>
+<p>教科書では、マッキンゼーの「企業価値評価」が世界標準の定番です。ただし通読する本ではなく、辞書として使うのが現実的です。独学で最も効率が良いのは、オンライン講座で全体像を短時間でつかんでから、実際の企業の決算書で自分で計算してみて、わからない箇所を教科書で補う、という順番です。一社のケースで学んだ知識を使いたい方には、<a href="/gyoseki/" data-cta-position="article_body">オンライン講座「企業価値評価を二つの視点で」</a>も用意しています。</p>
 
 <h2>挫折しないための3つのコツ</h2>
 <ol>
@@ -323,21 +335,17 @@ document.addEventListener('click', function (e) {
 <h3>Q. 未経験から独学でファイナンス職に移れますか?</h3>
 <p>独学だけで実務経験の不足を補うのは難しく、書類選考では職歴や資格が重視されます。一方、面接では用語の使い方や説明の内容から理解度が伝わり、入社後に業務を早く習得するうえでも役立ちます。未経験から転職した例もあるため、実務経験がないことだけで諦める必要はありません。</p>
 
-<div class="cta">
-  <h2>個別知識を、一つの企業ケースでつなげる</h2>
-  <p>NPV・IRR・WACCから財務モデル、ROE改善、株式分析まで。独学で学んだ知識を、一社のケースで使ってみませんか。 GYOSEKI × World Finance Eduのオンライン講座「企業価値評価を二つの視点で」。財務モデルとExcel演習10問付きです。</p>
-  <a class="btn" href="/gyoseki/">講座の内容・教材を見る</a>
-</div>
+
 
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a></li>
-    <li>› <a href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a href="/articles/npv-irr/">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
-    <li>› <a href="/articles/wacc-practice/">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a></li>
-    <li>› <a href="/articles/free-cash-flow/">フリーキャッシュフローがマイナスの会社は危ないのか|FCFの読み方</a></li>
+    <li>› <a data-study-link href="/articles/financial-statements-basics/" data-cta-position="article_end">決算書の読み方|初心者が最初に見るべき3つのポイント</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/" data-cta-position="article_end">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/" data-cta-position="article_end">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/npv-irr/" data-cta-position="article_end">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
+    <li>› <a data-study-link href="/articles/wacc-practice/" data-cta-position="article_end">WACCを何%に置くか迷ったら|割引率の求め方と業種別の相場感</a></li>
+    <li>› <a data-study-link href="/articles/free-cash-flow/" data-cta-position="article_end">フリーキャッシュフローがマイナスの会社は危ないのか|FCFの読み方</a></li>
   </ul>
 </div>
 
