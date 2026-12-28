@@ -158,23 +158,24 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:480px){.video-preview{grid-template-columns:1fr}.video-preview__art{min-height:108px}.video-preview__copy{padding:14px 16px}}
 </style>
 <script id="wfe-conv-events">
-/* GA4 key event: outbound click to the Udemy course */
+/* GA4: distinguish article, course and YouTube link clicks. Embedded video events remain with enhanced measurement. */
 document.addEventListener('click', function (e) {
-  if (window.__wfeNoTrack) return;
-  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
   if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
-  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
-  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
-    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var target = new URL(a.href);
+  var params = {source_path: location.pathname, link_url: target.href, cta_position: a.dataset.ctaPosition || 'article_body'};
+  if (/^(www\.)?youtube\.com$/.test(target.hostname)) {
+    var id = target.searchParams.get('v');
+    if (id) params.video_id = id;
+    gtag('event', 'youtube_click', params);
+  } else if (/(^|\.)udemy\.com$/.test(target.hostname)) {
+    gtag('event', 'udemy_click', params);
+  } else if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
+    gtag('event', 'course_lp_click', params);
+  } else if (a.hasAttribute('data-study-link')) {
+    gtag('event', 'study_article_click', params);
   }
-  if (a && typeof gtag === 'function') {
-    var target = new URL(a.href);
-    if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
-      gtag('event', 'course_lp_click', { source_path: location.pathname, link_url: target.href });
-    }
-  }
-  if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
 
@@ -270,22 +271,30 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
   <tr><td>8%</td><td>1,429億円</td><td>−29%</td></tr>
   <tr><td>9%</td><td>1,250億円</td><td>−38%</td></tr>
 </table>
-<p>WACCが1%変わるだけで、企業価値は2割近く変動します。事業計画を細かく作り込んでも、割引率の前提が1%違えば、計算結果への影響はそれを上回ることがあります。そのため実務では、単一のWACCから算出した企業価値だけを結論とせず、たとえば7〜9%の範囲で感応度表を作り、企業価値の幅を確認したうえで判断します。この考え方は<a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>でも触れています。</p>
+<p>WACCが1%変わるだけで、企業価値は2割近く変動します。事業計画を細かく作り込んでも、割引率の前提が1%違えば、計算結果への影響はそれを上回ることがあります。そのため実務では、単一のWACCから算出した企業価値だけを結論とせず、たとえば7〜9%の範囲で感応度表を作り、企業価値の幅を確認したうえで判断します。この考え方は<a data-study-link href="/articles/dcf-method/" data-cta-position="article_body">DCF法とは?初心者にもわかりやすく解説</a>でも触れています。</p>
 
 <section id="risk-return-video" aria-labelledby="risk-return-video-title" style="margin:32px 0;">
   <h2 id="risk-return-video-title">動画で学ぶ：リスクとリターンの関係</h2>
   <p>CAPMで株主資本コストを考える前提となるのが、リスクと期待リターンの関係です。 GYOSEKIとの共同Udemy講座から、リスクと期待リターンの基本を約9分で解説します。</p>
   <iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI?enablejsapi=1&amp;origin=https%3A%2F%2Fworldfinanceedu.com" title="なぜハイリターンにはハイリスクが伴うのか？" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener">YouTubeで視聴する</a></p>
+  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener" data-cta-position="post_video">YouTubeで視聴する</a></p>
 </section>
 
-<div class="cta">
-  <h2>ExcelでWACCを計算し、前提を説明する</h2>
-  <p>ベータや株式リスクプレミアムの置き方によって、WACCは変わります。講座では、各前提の考え方を整理し、ExcelでWACCを計算します。</p>
-  <a class="btn" href="/gyoseki/">講座内容を見る</a>
-</div>
+<a class="video-preview" data-cta-position="post_video" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">
+  <span class="video-preview__art" aria-hidden="true">
+    <span class="video-preview__play">▶</span>
+    <span class="video-preview__art-label">WACC × CAPM</span>
+  </span>
+  <span class="video-preview__copy">
+    <strong class="video-preview__title">WACCをExcelで計算し、投資判断への影響を確かめる</strong>
+    <span class="video-preview__description">株主資本コストと負債コストから、WACCをどう求めるか。</span>
+    <span class="video-preview__button">Udemyで無料試聴する <span aria-hidden="true">→</span></span>
+  </span>
+</a>
 
-<p>計算したWACCは、<a data-study-link href="/articles/npv-irr/">NPVとIRRで案件を比較するときの割引率</a>の出発点になります。投資後の事業収益性を評価するときは、<a data-study-link href="/articles/roic-management/">ROICを計算してWACCと比較する方法</a>を参照してください。</p>
+<p><strong>ExcelでWACCを計算し、前提を説明する</strong>。ベータや株式リスクプレミアムの置き方によって、WACCは変わります。講座では、各前提の考え方を整理し、ExcelでWACCを計算します。 <a href="/gyoseki/" data-cta-position="post_video">講座内容を見る</a></p>
+
+<p>計算したWACCは、<a data-study-link href="/articles/npv-irr/" data-cta-position="article_body">NPVとIRRで案件を比較するときの割引率</a>の出発点になります。投資後の事業収益性を評価するときは、<a data-study-link href="/articles/roic-management/" data-cta-position="article_body">ROICを計算してWACCと比較する方法</a>を参照してください。</p>
 
 <h2>非上場企業のWACCをどう置くか</h2>
 <p>非上場企業には株価がないので、βも株式時価総額も直接は取れません。それでも評価は必要になるので、実務では次のように置き換えます。</p>
@@ -300,31 +309,21 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 
 <h2>実務で迷ったときの決め方</h2>
 <h3>1. 社内で1つに固定する</h3>
-<p>投資判断に使うハードルレートは、案件ごとに再計算するより、全社で共通の水準を決めて年1回見直すほうがうまく回ります。案件ごとに変更できると、承認したい案件だけWACCを低く設定する余地が生まれるからです。ハードルレートと投資判断の関係は<a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと使い分け</a>で詳しく整理しています。</p>
+<p>投資判断に使うハードルレートは、案件ごとに再計算するより、全社で共通の水準を決めて年1回見直すほうがうまく回ります。案件ごとに変更できると、承認したい案件だけWACCを低く設定する余地が生まれるからです。ハードルレートと投資判断の関係は<a data-study-link href="/articles/npv-irr/" data-cta-position="article_body">NPVとIRRの違いと使い分け</a>で詳しく整理しています。</p>
 <h3>2. リスクは割引率ではなくキャッシュフローで調整する</h3>
-<p>「この事業はリスクが高いからWACCに3%上乗せする」という調整は、一見すると合理的ですが、3%とする根拠を説明するのが難しくなります。事業固有のリスクは、割引率にまとめて上乗せするのではなく、売上や費用などのキャッシュフロー予測に複数のシナリオを設けて反映するほうが、前提が明確になります。フリーキャッシュフローの作り方は<a data-study-link href="/articles/free-cash-flow/">フリーキャッシュフロー(FCF)とは</a>を参照してください。</p>
+<p>「この事業はリスクが高いからWACCに3%上乗せする」という調整は、一見すると合理的ですが、3%とする根拠を説明するのが難しくなります。事業固有のリスクは、割引率にまとめて上乗せするのではなく、売上や費用などのキャッシュフロー予測に複数のシナリオを設けて反映するほうが、前提が明確になります。フリーキャッシュフローの作り方は<a data-study-link href="/articles/free-cash-flow/" data-cta-position="article_body">フリーキャッシュフロー(FCF)とは</a>を参照してください。</p>
 <h3>3. 出した数字を第三者に説明できる形で残す</h3>
 <p>WACCは、監査法人、投資家、買い手の財務担当者から確認されることの多い項目です。どの日付のリスクフリーレートを使ったか、どの類似企業からβを取得したか、なぜその資本構成を採用したか。この3点を記録しておけば、後から前提を確認したり、第三者へ説明したりするときにスムーズです。</p>
 
 <h2>WACCを計算して、その前提を説明する</h2>
 <p>投資会議では、WACCが何％かに加えて、なぜその数字を使ったのかを聞かれます。</p>
-<a class="video-preview" data-cta-position="article_body" href="https://www.udemy.com/course/cfo-equityana/?referralCode=49EE759CE2CFB72C5921">
-  <span class="video-preview__art" aria-hidden="true">
-    <span class="video-preview__play">▶</span>
-    <span class="video-preview__art-label">WACC × CAPM</span>
-  </span>
-  <span class="video-preview__copy">
-    <strong class="video-preview__title">WACCとCAPM。資本のコストという物差し</strong>
-    <span class="video-preview__description">株主資本コストと負債コストから、WACCをどう求めるか。</span>
-    <span class="video-preview__button">Udemyで無料試聴する <span aria-hidden="true">→</span></span>
-  </span>
-</a>
+
 
 <h2>よくある誤解</h2>
 <ul>
   <li><b>「無借金だからWACCは低い」:</b>逆です。負債は株式より資本コストが低く、節税効果もあるため、無借金企業のWACCは株主資本コストそのものになり、むしろ高くなります。</li>
   <li><b>「借入を増やせばWACCは下がり続ける」:</b>ある水準を超えると信用リスクが高まり、負債コストも株主資本コストも上昇します。借入を増やすほどWACCが下がるわけではありません。</li>
-  <li><b>「WACCは1つに決まる正解がある」:</b>ありません。合理的な前提の置き方が複数ある以上、答えはレンジです。<a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは</a>で述べたとおり、複数手法との突き合わせが前提になります。</li>
+  <li><b>「WACCは1つに決まる正解がある」:</b>ありません。合理的な前提の置き方が複数ある以上、答えはレンジです。<a data-study-link href="/articles/corporate-valuation/" data-cta-position="article_body">企業価値評価(バリュエーション)とは</a>で述べたとおり、複数手法との突き合わせが前提になります。</li>
 </ul>
 
 <h2>まとめ</h2>
@@ -348,13 +347,13 @@ WACC = 株主資本コスト × 株式の比率 + 負債コスト × (1 − 実�
 <h3>Q. WACCの計算でよくある間違いは何ですか?</h3>
 <p>定番は3つです。βの取り違え、負債比率に時価ではなく簿価を使ってしまうこと、税率が実効税率になっていないことです。結果が業種の目安レンジから大きく外れたときは、この3点から確認してください。</p>
 
-<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/" data-cta-position="article_end">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/" data-cta-position="article_end">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/" data-cta-position="article_end">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a data-study-link href="/articles/npv-irr/">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/" data-cta-position="article_end">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/" data-cta-position="article_end">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/npv-irr/" data-cta-position="article_end">NPVとIRRの違いと使い分け|結論が割れたときどちらを取るか</a></li>
   </ul>
 </div>
 
