@@ -158,23 +158,24 @@ footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:480px){.video-preview{grid-template-columns:1fr}.video-preview__art{min-height:108px}.video-preview__copy{padding:14px 16px}}
 </style>
 <script id="wfe-conv-events">
-/* GA4 key event: outbound click to the Udemy course */
+/* GA4: distinguish article, course and YouTube link clicks. Embedded video events remain with enhanced measurement. */
 document.addEventListener('click', function (e) {
-  if (window.__wfeNoTrack) return;
-  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
   if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
-  if (a && typeof gtag === 'function' && /^(www\.)?youtube\.com$/.test(new URL(a.href).hostname)) gtag('event','youtube_click',{source_path:location.pathname,link_url:a.href});
-  if (a && a.hasAttribute('data-study-link') && typeof gtag === 'function') {
-    gtag('event', 'study_article_click', { source_path: location.pathname, link_url: a.href });
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var target = new URL(a.href);
+  var params = {source_path: location.pathname, link_url: target.href, cta_position: a.dataset.ctaPosition || 'article_body'};
+  if (/^(www\.)?youtube\.com$/.test(target.hostname)) {
+    var id = target.searchParams.get('v');
+    if (id) params.video_id = id;
+    gtag('event', 'youtube_click', params);
+  } else if (/(^|\.)udemy\.com$/.test(target.hostname)) {
+    gtag('event', 'udemy_click', params);
+  } else if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
+    gtag('event', 'course_lp_click', params);
+  } else if (a.hasAttribute('data-study-link')) {
+    gtag('event', 'study_article_click', params);
   }
-  if (a && typeof gtag === 'function') {
-    var target = new URL(a.href);
-    if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
-      gtag('event', 'course_lp_click', { source_path: location.pathname, link_url: target.href });
-    }
-  }
-  if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname, cta_position: a.dataset.ctaPosition });
 }, true);
 </script>
 
@@ -207,7 +208,7 @@ document.addEventListener('click', function (e) {
 <div class="box">
 NPV = 各年のキャッシュフローの現在価値の合計 − 初期投資額
 </div>
-<p>判定はシンプルです。NPVがプラスなら、その投資は資本コストを上回るリターンを生み、会社の価値を増やします。マイナスなら価値を減らします。将来キャッシュフローを割り引くという考え方そのものは、<a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説</a>で扱っている企業価値評価とまったく同じです。</p>
+<p>判定はシンプルです。NPVがプラスなら、その投資は資本コストを上回るリターンを生み、会社の価値を増やします。マイナスなら価値を減らします。将来キャッシュフローを割り引くという考え方そのものは、<a data-study-link href="/articles/dcf-method/" data-cta-position="article_body">DCF法とは?初心者にもわかりやすく解説</a>で扱っている企業価値評価とまったく同じです。</p>
 
 <h2>IRR(内部収益率)とは</h2>
 <p>IRR(内部収益率)は、NPVがちょうどゼロになる割引率のことです。単位は「%」で、その投資の利回りをあらわします。</p>
@@ -246,7 +247,7 @@ IRR = NPVをゼロにする割引率<br>
     <span class="video-preview__topic">投資判断</span>
   </span>
   <span class="video-preview__copy">
-    <strong class="video-preview__title">同じ案件を、NPV・IRR・回収期間で比べる</strong>
+    <strong class="video-preview__title">NPV・IRR・回収期間を、Excelの投資ケースで比較する</strong>
     <span class="video-preview__description">5億円の投資ケースを使い、指標によって判断がどう変わるかを学びます。</span>
     <span class="video-preview__button">Udemyで講義内容を見る <span aria-hidden="true">→</span></span>
   </span>
@@ -263,13 +264,13 @@ IRR = NPVをゼロにする割引率<br>
 </ul>
 <p>注意したいのは、ハードルレートを必要以上に高く設定することです。資本コストが6%であるにもかかわらず、ハードルレートを一律15%にすると、本来は企業価値を高める投資まで却下されます。反対に低すぎれば、資本コストに見合わない投資が承認されます。ハードルレートの設定は、事務手続きではなく資本配分の意思決定そのものです。</p>
 
-<p>割引率を設定するときは、<a data-study-link href="/articles/wacc-practice/">WACCの計算式と業種別の目安</a>も参考にしてください。投資後に事業が資本コストを上回る収益を出しているかを見るには、<a data-study-link href="/articles/roic-management/">ROICの計算式とWACCとの比較</a>が役立ちます。</p>
+<p>割引率を設定するときは、<a data-study-link href="/articles/wacc-practice/" data-cta-position="article_body">WACCの計算式と業種別の目安</a>も参考にしてください。投資後に事業が資本コストを上回る収益を出しているかを見るには、<a data-study-link href="/articles/roic-management/" data-cta-position="article_body">ROICの計算式とWACCとの比較</a>が役立ちます。</p>
 
 <section id="risk-return-video" aria-labelledby="risk-return-video-title" style="margin:32px 0;">
   <h2 id="risk-return-video-title">動画で学ぶ：リスクとリターンの関係</h2>
   <p>NPVやIRRを評価する際に用いるハードルレートの背景には、リスクと期待リターンの関係があります。 GYOSEKIとの共同Udemy講座から、リスクと期待リターンの基本を約9分で解説します。</p>
   <iframe src="https://www.youtube-nocookie.com/embed/eKzf7fyX7bI?enablejsapi=1&amp;origin=https%3A%2F%2Fworldfinanceedu.com" title="なぜハイリターンにはハイリスクが伴うのか？" width="1280" height="720" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener">YouTubeで視聴する</a></p>
+  <p style="margin-top:10px;font-size:13px;"><a href="https://www.youtube.com/watch?v=eKzf7fyX7bI" target="_blank" rel="noopener" data-cta-position="post_video">YouTubeで視聴する</a></p>
 </section>
 
 <h2>IRRの3つの落とし穴</h2>
@@ -309,7 +310,7 @@ IRR = NPVをゼロにする割引率<br>
   <li><b>コミュニケーションと比較にはIRR。</b>案件を横並びで語るときに便利。</li>
   <li><b>回収期間もあわせて見る。</b>何年で投資を回収できるかは、資金繰りとリスク管理の観点で重要。</li>
 </ul>
-<p>そして最も大事なのは、どちらの指標も入力となるキャッシュフロー予測の質を超えられないという点です。事業計画の売上前提が甘ければ、NPVもIRRもきれいな数字を返すだけです。実務でモデルを検証するときは、指標の数字より先に、前提となる数量、単価、コストの積み上げを疑います。決算数値からキャッシュフローを読み解く基本は、<a data-study-link href="/articles/financial-statements-basics/">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で解説しています。</p>
+<p>そして最も大事なのは、どちらの指標も入力となるキャッシュフロー予測の質を超えられないという点です。事業計画の売上前提が甘ければ、NPVもIRRもきれいな数字を返すだけです。実務でモデルを検証するときは、指標の数字より先に、前提となる数量、単価、コストの積み上げを疑います。決算数値からキャッシュフローを読み解く基本は、<a data-study-link href="/articles/financial-statements-basics/" data-cta-position="article_body">決算書の読み方|初心者が最初に見るべき3つのポイント</a>で解説しています。</p>
 
 <h2>まとめ</h2>
 <ul>
@@ -318,7 +319,7 @@ IRR = NPVをゼロにする割引率<br>
   <li>ハードルレートの出発点はWACC(加重平均資本コスト)。高すぎる設定は良い投資を殺す。</li>
   <li>どちらの指標も、キャッシュフロー予測の質を超える精度は持たない。</li>
 </ul>
-<p>投資判断の指標は、コーポレートファイナンスを学ぶうえで最初に押さえるべき領域です。学ぶ順番については、<a data-study-link href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a>にまとめています。</p>
+<p>投資判断の指標は、コーポレートファイナンスを学ぶうえで最初に押さえるべき領域です。学ぶ順番については、<a data-study-link href="/articles/corporate-finance-self-study/" data-cta-position="article_end">コーポレートファイナンスの独学ロードマップ</a>にまとめています。</p>
 
 <h2>よくある質問</h2>
 <h3>Q. ExcelのNPV関数で気をつけることは何ですか?</h3>
@@ -334,13 +335,13 @@ IRR = NPVをゼロにする割引率<br>
 <h3>Q. IRRの落とし穴には何がありますか?</h3>
 <p>3つあります。1つ目は投資規模を反映しないこと。2つ目は、回収したキャッシュをIRRと同じ利回りで再投資できるという非現実的な前提を置いていること。3つ目は、キャッシュフローの符号が何度も入れ替わる案件では解が複数出たり計算できなかったりすることです。NPVならどんなキャッシュフローの形でも必ず1つの答えが出ます。</p>
 
-<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
+<h2>次に学ぶファイナンスのテーマ</h2><div class="wfe-next"><a data-study-link href="/articles/roic-management/" data-cta-position="article_end">ROICの計算方法<span>資本効率とWACCの比較</span></a><a data-study-link href="/articles/debt-vs-equity/" data-cta-position="article_end">デットとエクイティ<span>借入と増資、資本構成の比較</span></a><a data-study-link href="/articles/multiples-valuation/" data-cta-position="article_end">マルチプル法<span>PER・PBR・EV/EBITDAの計算</span></a></div>
 <div class="rel">
   <h2>関連記事</h2>
   <ul>
-    <li>› <a data-study-link href="/articles/dcf-method/">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
-    <li>› <a data-study-link href="/articles/corporate-valuation/">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
-    <li>› <a data-study-link href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップ</a></li>
+    <li>› <a data-study-link href="/articles/dcf-method/" data-cta-position="article_end">DCF法とは?初心者にもわかりやすく解説|計算式・割引率・具体例</a></li>
+    <li>› <a data-study-link href="/articles/corporate-valuation/" data-cta-position="article_end">企業価値評価(バリュエーション)とは?3つの計算方法をわかりやすく解説</a></li>
+    <li>› <a data-study-link href="/articles/corporate-finance-self-study/" data-cta-position="article_end">コーポレートファイナンスの独学ロードマップ</a></li>
   </ul>
 </div>
 
