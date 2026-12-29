@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://worldfinanceedu.com/</loc>
     <lastmod>2026-08-03</lastmod>
@@ -26,6 +26,8 @@
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/" />
     <lastmod>2026-08-17</lastmod>
   </url>
   <url>
@@ -38,6 +40,8 @@
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/multiples-valuation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/multiples-valuation/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/multiples-valuation/" />
     <lastmod>2026-09-01</lastmod>
   </url>
   <url>
@@ -46,10 +50,14 @@
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/corporate-finance-self-study/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/corporate-finance-self-study/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/corporate-finance-self-study/" />
     <lastmod>2026-09-01</lastmod>
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/npv-irr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/npv-irr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/npv-irr/" />
     <lastmod>2026-09-01</lastmod>
   </url>
   <url>
@@ -58,10 +66,14 @@
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/wacc-practice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/wacc-practice/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/wacc-practice/" />
     <lastmod>2026-09-01</lastmod>
   </url>
   <url>
     <loc>https://worldfinanceedu.com/articles/roic-management/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/roic-management/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/roic-management/" />
     <lastmod>2026-09-01</lastmod>
   </url>
   <url>
@@ -172,5 +184,41 @@
   <url>
     <loc>https://worldfinanceedu.com/articles/pmi/</loc>
     <lastmod>2026-09-11</lastmod>
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/" />
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/npv-irr/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/npv-irr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/npv-irr/" />
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/wacc-practice/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/wacc-practice/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/wacc-practice/" />
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/roic-management/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/roic-management/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/roic-management/" />
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/multiples-valuation/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/multiples-valuation/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/multiples-valuation/" />
+  </url>
+  <url>
+    <loc>https://worldfinanceedu.com/en/articles/corporate-finance-self-study/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldfinanceedu.com/en/articles/corporate-finance-self-study/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://worldfinanceedu.com/articles/corporate-finance-self-study/" />
   </url>
 </urlset>
