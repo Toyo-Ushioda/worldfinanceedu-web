@@ -177,20 +177,43 @@ td{background:#fff}
 .rel li a{font-weight:600}
 footer{padding:22px 20px;text-align:center;font-size:12.5px;color:#8A90A2}
 @media(max-width:640px){main{margin:0;border-radius:0;padding:30px 18px 40px}h1{font-size:23px}h2{font-size:19px}}
+
+/* Learning navigation: use the existing WFE article palette. */
+.wfe-learn{margin:28px 0;padding:20px;border:1px solid #DCE3F1;border-radius:12px;background:#F7F9FC}
+.wfe-learn h2{font-size:19px;margin:0 0 8px;color:#101A33}
+.wfe-learn p{margin:0 0 12px}
+.wfe-learn a{font-weight:700;text-underline-offset:3px}
+.wfe-learn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.wfe-learn-grid>li{margin:0;padding:14px;border-radius:8px;background:#fff;border:1px solid #DAE1EF;min-width:0;list-style:none}
+.wfe-learn-grid strong{display:block;color:#101A33;margin-bottom:7px;font-size:15.5px}
+.wfe-learn-grid a{display:block;overflow-wrap:anywhere;margin:5px 0;font-size:14.5px}
+.wfe-learn-next{margin:12px 0 0!important}
+.wfe-checklist{display:grid;gap:10px;margin:10px 0 16px}
+.wfe-checklist label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:15px;line-height:1.7}
+.wfe-checklist input{flex:none;width:20px;height:20px;accent-color:#1F43C9;margin:3px 0 0}
+.wfe-learn a:focus-visible,.wfe-checklist input:focus-visible{outline:3px solid #1F43C9;outline-offset:3px}
+@media(max-width:540px){.wfe-learn{padding:16px}.wfe-learn-grid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script id="wfe-conv-events">
-/* GA4 key event: outbound click to the Udemy course */
+/* GA4: distinguish article, course and YouTube link clicks. Embedded video events remain with enhanced measurement. */
 document.addEventListener('click', function (e) {
-  if (window.__wfeNoTrack) return;
+  if (window.__wfeNoTrack || /^(localhost|0\.0\.0\.0|\[::1\]|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.local$/.test(location.hostname)) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-  if (a && typeof gtag === 'function') {
-    var target = new URL(a.href);
-    if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
-      gtag('event', 'course_lp_click', { source_path: location.pathname, link_url: target.href, cta_position: a.dataset.ctaPosition || 'article_body' });
-    }
+  if (!a || typeof gtag !== 'function') return;
+  var target = new URL(a.href);
+  var params = {source_path: location.pathname, link_url: target.href, cta_position: a.dataset.ctaPosition || 'article_body'};
+  if (/^(www\.)?youtube\.com$/.test(target.hostname)) {
+    var id = target.searchParams.get('v');
+    if (id) params.video_id = id;
+    gtag('event', 'youtube_click', params);
+  } else if (/(^|\.)udemy\.com$/.test(target.hostname)) {
+    gtag('event', 'udemy_click', params);
+  } else if ((target.hostname === 'worldfinanceedu.com' || target.hostname === 'www.worldfinanceedu.com') && target.pathname === '/gyoseki/') {
+    gtag('event', 'course_lp_click', params);
+  } else if (a.hasAttribute('data-study-link')) {
+    gtag('event', 'study_article_click', params);
   }
-  if (!a || !/udemy\.com/.test(a.href)) return;
-  if (typeof gtag === 'function') gtag('event', 'udemy_click', { link_url: a.href, source_path: location.pathname });
 }, true);
 </script>
 </head>
@@ -247,9 +270,28 @@ document.addEventListener('click', function (e) {
 <li><b>検算する。</b>主要な指標は電卓で1つ2つ確かめる。ここを飛ばすと、上の4つをやった意味が薄くなる</li>
 </ol>
 
+<section class="wfe-learn" aria-labelledby="wfe-ai-check-title">
+  <h2 id="wfe-ai-check-title">AIによる決算書分析のチェックリスト</h2>
+  <p>AIの分析結果を受け取ったら、経営判断や投資判断に使う前に、次の点を確認します。</p>
+  <div class="wfe-checklist">
+    <label><input type="checkbox"><span>PL・BS・CFの数値が決算書の原資料と一致しているか</span></label>
+    <label><input type="checkbox"><span>会計期間・通貨・金額の単位が統一されているか</span></label>
+    <label><input type="checkbox"><span>ROICや利益率など、主要な指標を自分で検算したか</span></label>
+    <label><input type="checkbox"><span>AIが置いた前提や、資料から確認できない数値が明示されているか</span></label>
+    <label><input type="checkbox"><span>結論を左右するリスクや、追加で確認すべき事項が整理されているか</span></label>
+  </div>
+  <p class="wfe-learn-next">検算の参考：<a data-study-link data-cta-position="ai_checklist" href="/articles/financial-statements-basics/">財務3表の基本</a> ／ <a data-study-link data-cta-position="ai_checklist" href="/articles/roic-management/">ROICの計算方法</a> ／ <a data-study-link data-cta-position="ai_checklist" href="/articles/free-cash-flow/">FCFの読み方</a></p>
+</section>
+
 <h2>結局、何に使う道具なのか</h2>
 <p>AIは結論を出す道具というより、当たりをつける道具として使うのが実務的かと思います。読む量を減らし、見落としを拾い、たたき台を作る。ここまではかなり速くなります。</p>
 <p>一方で、最終的な判断とその責任は動きません。数字を信じてよいかを決めるのは、その数字がどこから来たかを知っている人です。そして皮肉なことに、AIの答えが正しいかを判断できるのも、その内容を自分で理解している人だけになります。ファイナンスを学ぶ必要性は、AIによって下がるどころか上がっているのではないかと思います。</p>
+
+<section class="wfe-learn" aria-labelledby="wfe-ai-next-title">
+  <h2 id="wfe-ai-next-title">AIの分析結果を、自分で判断するために</h2>
+  <p>AIを使って財務分析を効率化するには、分析結果が正しいか判断できるファイナンスの知識が必要です。何から学べばよいか、学習の順番を整理しています。</p>
+  <p class="wfe-learn-next"><a data-study-link data-cta-position="ai_roadmap" href="/articles/corporate-finance-self-study/">コーポレートファイナンスの独学ロードマップを見る ›</a></p>
+</section>
 
 <h2>まとめ</h2>
 <p>ChatGPTは計算と要約では十分に実用的です。危ないのは、数字の出どころが混ざること、前提を勝手に置くこと、そして整いすぎた結論を返すことの3点かと思います。数字を自分で用意し、使った数字と前提を明示させ、最後に検算する。この手順を挟むかどうかで、道具としての信頼度はかなり変わってきます。</p>
